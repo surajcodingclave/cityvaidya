@@ -1,0 +1,77 @@
+﻿.page {
+  --eczema-green: #214d40;
+  --eczema-line: #dce3d9;
+  background: #fffdf8;
+}
+.hero {
+  padding: 22px 0 clamp(34px, 6vw, 78px);
+  background: radial-gradient(ellipse at top right, #dce9da, transparent 65%), #f4f5eb;
+}
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+  color: #4b675a;
+  font-size: .85rem;
+}
+.breadcrumbs a { text-underline-offset: .2em; }
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 84px);
+}
+.label { margin-bottom: 9px; color: var(--eczema-green); font-size: .9rem; font-weight: 700; }
+.hero h1 { color: #16392d; font-size: clamp(2.5rem, 6.5vw, 5.5rem); overflow-wrap: anywhere; }
+.lead { max-width: 34ch; margin-top: 14px; font-size: clamp(1rem, 2vw, 1.25rem); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.actions svg { width: 19px; height: 19px; }
+.heroImage {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1.38;
+  justify-self: end;
+  overflow: hidden;
+  border-radius: 44px 14px 14px;
+  border: 5px solid #fffdf8;
+  box-shadow: 0 18px 45px #27483224;
+  background: #e4ebe0;
+}
+.heroImage img { object-fit: cover; object-position: center 59%; }
+.sectionNav { border-block: 1px solid var(--eczema-line); background: #fffdf8; }
+.sectionNav > div { display: flex; flex-wrap: wrap; gap: 2px 8px; padding-block: 9px; }
+.sectionNav a { padding: 7px 12px; border-radius: 10px; color: var(--eczema-green); font-size: .88rem; font-weight: 700; text-decoration: none; }
+.sectionNav a:is(:hover, :focus-visible) { background: #e5eee3; }
+.content { display: grid; gap: clamp(29px, 5vw, 58px); padding-block: clamp(32px, 6vw, 72px); }
+.content h2 { margin-bottom: 13px; color: #16392d; font-size: clamp(1.85rem, 4vw, 2.8rem); }
+.content p { max-width: 75ch; }
+.intro { max-width: 770px; }
+.intro p + p, .ayurveda p + p { margin-top: 10px; }
+.typeGrid, .split { display: grid; gap: 14px; }
+.typeGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.typeCard, .split > section, .care { padding: clamp(17px, 3vw, 30px); border: 1px solid var(--eczema-line); border-radius: 18px; }
+.typeCard { display: flex; flex-direction: column; gap: 9px; background: #f7f7ed; }
+.typeCard h3, .care h3 { color: #214d40; }
+.typeCard a, .references a { color: var(--eczema-green); font-weight: 650; text-underline-offset: .2em; }
+.typeCard a { margin-top: auto; width: fit-content; }
+.split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.split > section { background: #fff; }
+.split ul { margin: 12px 0 0; padding-inline-start: 20px; color: var(--muted); }
+.split li + li { margin-top: 5px; }
+.care { background: #eaf1e7; }
+.ayurveda { padding: clamp(17px, 3vw, 30px); border: 1px solid var(--eczema-line); border-radius: 18px; background: #f8f3e6; }
+.care h3 { margin: 20px 0 8px; }
+.references { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
+.faq { max-width: 850px; width: 100%; }
+.faq details { border-bottom: 1px solid var(--eczema-line); }
+.faq details:first-of-type { border-top: 1px solid var(--eczema-line); }
+.faq summary { cursor: pointer; padding: 13px 4px; font-weight: 700; color: var(--eczema-green); }
+.faq summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.faq details p { padding: 0 4px 15px; }
+@media (max-width: 720px) {
+  .heroGrid, .typeGrid, .split { grid-template-columns: minmax(0, 1fr); }
+  .heroImage { max-width: none; justify-self: stretch; max-height: 330px; }
+  .sectionNav a { padding-inline: 8px; }
+}

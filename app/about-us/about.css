@@ -1,0 +1,70 @@
+.about-hero { background: var(--deep); color: var(--paper); }
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
+  gap: clamp(32px, 6vw, 92px);
+  align-items: center;
+  padding-block: clamp(32px, 4.8vw, 64px);
+}
+.about-hero .breadcrumbs { color: var(--mint); }
+.about-hero .breadcrumbs a { color: var(--accent); }
+.about-hero p { max-width: 62ch; margin-top: 20px; color: var(--mint); font-size: clamp(1rem, 1.5vw, 1.125rem); }
+.about-hero p strong { color: white; }
+.about-hero .button-outline { color: var(--paper); }
+.about-hero :focus-visible { outline-color: var(--accent); }
+.about-founder { margin: 0; width: min(100%, 390px); justify-self: end; }
+.about-founder img { width: 100%; height: auto; border-radius: 24% 18px 18px 18px; border: 1px solid #a3b5a6; }
+.about-founder figcaption { display: flex; gap: 4px 16px; flex-wrap: wrap; justify-content: space-between; align-items: baseline; margin-top: 12px; }
+.about-founder a { font: 1.25rem var(--heading); text-decoration-color: #789b88; text-underline-offset: .22em; }
+.about-founder figcaption span { color: var(--mint); font-size: .875rem; }
+.about-reading-layout { display: grid; grid-template-columns: minmax(155px, .6fr) minmax(0, 2.5fr); gap: clamp(30px, 6vw, 84px); padding-block: clamp(42px, 6vw, 80px); }
+.about-contents { align-self: start; position: sticky; top: 110px; padding-left: 16px; border-left: 2px solid var(--line); }
+.about-contents p { margin-bottom: 8px; color: var(--muted); font-size: .875rem; font-weight: 650; }
+.about-contents a { display: flex; align-items: center; min-height: 44px; width: fit-content; color: var(--green); text-decoration: none; font-weight: 600; }
+.about-contents a:hover, .about-contents a:focus-visible { text-decoration: underline; text-underline-offset: .22em; }
+.about-story { max-width: 72ch; }
+.about-story p { font-size: 1.0625rem; line-height: 1.75; }
+.about-story p + p { margin-top: 16px; }
+.about-story strong { color: var(--ink); }
+.about-purpose { margin-top: clamp(32px, 4vw, 52px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(22px, 3vw, 40px); align-items: center; }
+.about-purpose img { width: 100%; height: auto; border-radius: 16px; }
+.about-purpose h2 { margin-bottom: 8px; font-size: clamp(1.65rem, 3vw, 2.5rem); }
+.about-purpose section + section { margin-top: 24px; }
+.about-experts { background: var(--mint); }
+.about-experts .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
+.expert-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(105px, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(10px, 1.5vw, 20px);
+  padding: 14px;
+  border: 1px solid #b7cbbd;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: start;
+  transition: border-color .18s, box-shadow .18s;
+}
+.expert-card:hover, .expert-card:focus-visible { border-color: var(--green); box-shadow: 0 5px 18px #102f2514; }
+.expert-card > img { width: 100%; height: auto; border-radius: 10px; }
+.expert-info { display: grid; gap: 7px; padding-bottom: 24px; }
+.expert-info strong { font: 500 clamp(1.3rem, 2.3vw, 1.9rem)/1.13 var(--heading); }
+.expert-info span, .expert-caption { color: var(--muted); font-size: 1rem; }
+.expert-card .gallery-zoom { width: 34px; height: 34px; border: 1px solid var(--line); bottom: 8px; right: 8px; }
+.expert-caption { margin-top: 8px; font-weight: 650; text-align: center; }
+@media (max-width: 760px) {
+  .about-hero-grid, .about-reading-layout { grid-template-columns: 1fr; gap: 28px; }
+  .about-founder { justify-self: start; }
+  .about-contents { position: static; display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--line); }
+  .about-contents p { flex-basis: 100%; margin: 0; }
+  .about-experts .gallery-grid { grid-template-columns: 1fr; }
+  .expert-card { grid-template-columns: minmax(100px, 160px) minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .about-purpose { grid-template-columns: 1fr; }
+  .about-purpose img { width: min(100%, 360px); }
+}
+@media (max-width: 480px) {
+  .expert-card { grid-template-columns: 105px minmax(0, 1fr); }
+}
