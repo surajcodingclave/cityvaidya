@@ -1,24 +1,55 @@
-'use client';
-
-import { usePathname } from 'next/navigation';
-import HomeFooter from './HomeFooter';
+import Image from 'next/image';
+import Link from 'next/link';
+import { email, phone, phoneLabel, whatsapp } from '../clinic';
+import { homeNavigation } from '../home-content';
 import ClinicMap from './ClinicMap';
 import FooterSocialLinks from './FooterSocialLinks';
-import Link from 'next/link';
-import { address, email, maps, navigation, phone, phoneLabel, whatsapp } from '../clinic';
-import { Brand, WhatsAppIcon } from './UI';
+import { Icon, WhatsAppIcon } from './UI';
 
 export default function Footer() {
-  const pathname = usePathname();
-  if (['/', '/about-us', '/services', '/gallery'].includes(pathname)) return <HomeFooter />;
+  const chatUrl = whatsapp('Hello City Vaidya Clinic, I would like to book a consultation.');
+
   return <footer id="footer" className="site-footer">
     <div className="shell footer-grid">
-      <div><Brand /><p>Traditional Ayurvedic consultations in Kanpur since 2020.</p><FooterSocialLinks /></div>
-      <div><h2>Explore</h2>{navigation.map(([name, href]) => <Link key={href} href={href}>{name}</Link>)}</div>
-      <div className="footer-map-column"><h2>Visit the clinic</h2><a href={maps}>{address}</a><a href={`tel:${phone}`}>{phoneLabel}</a><a href={`mailto:${email}`}>{email}</a><ClinicMap /></div>
-      <div><h2>Information</h2><Link href="/privacy-policy">Privacy policy</Link><Link href="/refund_returns">Refund and returns</Link><a href={whatsapp()}><WhatsAppIcon /> Chat on WhatsApp</a></div>
+      <div className="footer-brand-column">
+        <Link className="brand footer-brand" href="/" prefetch={false}>
+          <Image src="/home/logo.webp" alt="" width={64} height={43} />
+          <span><strong>City Vaidya Clinic</strong><small>Ayurvedic clinic in Kanpur</small></span>
+        </Link>
+        <p>Consult Dr. Sanjay Singh by audio call, video call, or at the clinic near IIT Gate.</p>
+        <FooterSocialLinks />
+      </div>
+
+      <nav className="footer-navigation" aria-labelledby="footer-navigation-title">
+        <h2 id="footer-navigation-title">Explore</h2>
+        <ul>{homeNavigation.map(([label, href]) => <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>)}</ul>
+      </nav>
+
+      <div className="footer-contact">
+        <h2>Contact the clinic</h2>
+        <address>
+          <a href={`tel:${phone}`}><Icon name="phone" /><span>{phoneLabel}</span></a>
+          <a href={`mailto:${email}`}><Icon name="mail" /><span>{email}</span></a>
+        </address>
+        <a className="footer-chat" href={chatUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Chat on WhatsApp</a>
+      </div>
+
+      <div className="footer-map-column">
+        <h2>Find the clinic</h2>
+        <ClinicMap />
+      </div>
     </div>
-    <div className="shell footer-bottom">© {new Date().getFullYear()} City Vaidya Clinic</div>
+
+    <div className="footer-base">
+      <div className="shell footer-bottom">
+        <p>© City Vaidya Clinic. All rights reserved.</p>
+        <nav aria-label="Legal information">
+          <Link href="/privacy-policy" prefetch={false}>Privacy Policy</Link>
+          <Link href="/refund_returns" prefetch={false}>Return and Refund Policy</Link>
+        </nav>
+      </div>
+    </div>
+
+    <a className="home-whatsapp" aria-label="Chat with the clinic on WhatsApp" href={chatUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /></a>
   </footer>;
 }
-

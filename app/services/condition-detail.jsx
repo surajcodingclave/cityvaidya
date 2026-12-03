@@ -116,7 +116,7 @@ export default function ConditionDetail({ name, category, image, overview, sympt
         <div className="shell">
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
             <Link href="/">Home</Link><span aria-hidden="true">/</span>
-            <Link href="/services">Services</Link><span aria-hidden="true">/</span>
+            <Link href="/services/sanshaman">Sanshaman</Link><span aria-hidden="true">/</span>
             <span aria-current="page">{name}</span>
           </nav>
           <div className={styles.heroGrid}>

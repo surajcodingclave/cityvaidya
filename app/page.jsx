@@ -42,7 +42,7 @@ export default async function Home() {
     </section>
     <section className="section home-services" aria-labelledby="home-services-title">
       <div className="shell">
-        <div className="section-heading"><h2 id="home-services-title">Our Services</h2><Link className="text-link" href="/services">find more treatments</Link></div>
+        <div className="section-heading"><h2 id="home-services-title">Our Services</h2><Link className="text-link" href="/services/sanshaman">find more treatments</Link></div>
         <HomeServicesCarousel managedServices={services} />
       </div>
     </section>
