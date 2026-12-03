@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import { PageHero } from '../../../components/UI';
 import Appointment from '../../../components/Appointment';
-import { formatTherapyPrice, therapies, therapyDirectoryPath, therapyReferences } from '../therapies';
+import { formatTherapyPrice, therapies, therapyDirectoryPath } from '../therapies';
+import { therapyGuidance } from '../therapy-guidance';
 import TherapyImage from '../therapy-image';
 
 export const dynamicParams = false;
@@ -22,7 +23,7 @@ export default async function TherapyPage({ params }) {
   if (!therapy) notFound();
 
   return (
-    <div className="clinic-collection">
+    <div className="clinic-collection services-page">
       <PageHero title={therapy.name} desc={therapy.subtitle} parent={{ href: therapyDirectoryPath, label: 'Sanshodhan' }} />
       <section className="section shell therapy-detail">
         <div>
@@ -32,8 +33,8 @@ export default async function TherapyPage({ params }) {
           <p>{therapy.session}</p>
           <h2>Before you book</h2>
           <p>Discuss your symptoms, medicines and allergies with the clinician. Ask whether this therapy is suitable for you and what preparation or aftercare you may need.</p>
-          <h2>References</h2>
-          <ul>{therapyReferences.map(([label, url]) => <li key={url}><a href={url}>{label}</a></li>)}</ul>
+          <h2>Questions and follow-up</h2>
+          <p>{therapyGuidance[slug]}</p>
         </div>
         <aside className="therapy-card">
           <TherapyImage slug={slug} />

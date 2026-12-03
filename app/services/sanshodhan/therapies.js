@@ -1,8 +1,3 @@
-export const therapyReferences = [
-  ['Central Ayurveda Research Institute – Panchakarma and allied procedures', 'https://www.cari.gov.in/hospital-panchakarma.html'],
-  ['WHO benchmarks for the practice of Ayurveda', 'https://iris.who.int/bitstream/handle/10665/351475/9789240042674-eng.pdf?sequence=1'],
-];
-
 export const therapyDirectoryPath = '/services/sanshodhan';
 
 export const therapies = [

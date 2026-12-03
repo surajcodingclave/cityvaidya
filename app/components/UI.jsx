@@ -1,5 +1,7 @@
 ﻿import Link from 'next/link';
 
+import Image from 'next/image';
+
 const symbols = {
   leaf: <><path d="M20 4c-7 0-14 3-14 10a4 4 0 0 0 4 4c7 0 10-7 10-14Z"/><path d="M4 20l10-10"/></>,
   phone: <path d="M5 3h4l2 5-2 2a13 13 0 0 0 5 5l2-2 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/>,
@@ -26,10 +28,16 @@ export function WhatsAppIcon() {
   </svg>;
 }
 
-export function Brand() {
-  return <Link className="brand" href="/" aria-label="City Vaidya Clinic home">
-    <span className="brand-mark"><Icon name="leaf" /></span>
-    <span><strong>City Vaidya</strong><small>AYURVEDIC CLINIC</small></span>
+export function Brand({ useClinicLogo }) {
+  return <Link className={useClinicLogo ? 'brand header-brand home-brand' : 'brand header-brand'} href="/" aria-label="City Vaidya Clinic home">
+    {useClinicLogo
+      ? <Image src="/home/logo.webp" alt="" width={64} height={43} loading="eager" />
+      : <span className="brand-mark"><Icon name="leaf" /></span>}
+    <span>
+      <strong>City Vaidya Clinic</strong>
+      <small className="brand-specialty">Ayurveda Panchkarma and Kshar Sutra Centre</small>
+      <small>Since 2020</small>
+    </span>
   </Link>;
 }
 

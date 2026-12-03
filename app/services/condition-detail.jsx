@@ -97,7 +97,7 @@ const eczemaQuestions = [
   ['When should I get urgent help?', 'Get urgent medical advice if the rash becomes painful or warm, spreads quickly, leaks fluid, or occurs with a fever.'],
 ];
 
-export default function ConditionDetail({ name, category, image, overview, symptoms, causes, assessment, care, enquiry, guideUrl, ayurvedaUrl }) {
+export default function ConditionDetail({ name, category, image, overview, symptoms, causes, assessment, care, enquiry }) {
   const isEczema = name === 'Eczema';
   const patterns = isEczema ? eczemaTypes : conditionPatterns[name];
   const term = traditionalTerms[name];
@@ -153,11 +153,10 @@ export default function ConditionDetail({ name, category, image, overview, sympt
         {patterns && <section id="condition-types">
           <h2>{isEczema ? 'Types of eczema' : 'Common types and patterns'}</h2>
           <div className={styles.typeGrid}>
-            {patterns.map(([name, description, slug]) => (
+            {patterns.map(([name, description]) => (
               <article className={styles.typeCard} key={name}>
                 <h3>{name}</h3>
                 <p>{description}</p>
-                {slug && <a href={`https://www.nhs.uk/conditions/${slug}/`} aria-label={`Read the NHS guide to ${name}`}>NHS guide <span aria-hidden="true">↗</span></a>}
               </article>
             ))}
           </div>
@@ -210,20 +209,13 @@ export default function ConditionDetail({ name, category, image, overview, sympt
           <p>{care}</p>
           <h3 id="condition-assessment">What to discuss at an assessment</h3>
           <p>{assessment}</p>
-          <div className={styles.references}>
-            <a href={guideUrl}>Read the {guideUrl.includes('medlineplus.gov') ? 'MedlinePlus' : 'NHS'} medical guide</a>
-          </div>
         </section>
 
         <section className={styles.ayurveda} id="condition-ayurveda">
           <h2>Ayurvedic perspective</h2>
-          {term && <p>The linked Dr. Sharda Ayurveda article discusses {name.toLowerCase()} using the traditional term <em>{term}</em>.</p>}
+          {term && <p>In Ayurveda, {name.toLowerCase()} is discussed using the traditional term <em>{term}</em>.</p>}
           <p>If you are considering complementary care for {name.toLowerCase()}, bring your current treatment plan and a list of any Ayurvedic preparations or supplements you use.</p>
           <p>Ask a clinician about what is known about the approach, whether it fits your health needs and how it could interact with prescribed treatment.</p>
-          <div className={styles.references}>
-            <a href={ayurvedaUrl}>Dr. Sharda Ayurveda reference</a>
-            <a href="https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth">NIH guide to Ayurvedic medicine and safety</a>
-          </div>
         </section>
 
         <section className={styles.faq} id="condition-faq">

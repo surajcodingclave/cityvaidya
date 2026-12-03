@@ -96,7 +96,7 @@ svg { flex: none; vertical-align: middle; }
 .services-menu summary[data-active="true"] { background: var(--green); color: white; }
 .services-menu-links {
   position: absolute;
-  inset: calc(100% + 8px) auto auto 0;
+  inset: 100% auto auto 0;
   min-width: max-content;
   padding: 6px;
   border: 1px solid var(--line);
@@ -139,6 +139,11 @@ a.therapy-card:hover { border-color: var(--green); box-shadow: 0 8px 24px #102f2
 .therapy-card-footer span { color: var(--green); font-weight: 650; }
 .therapy-price { font-size: 1.75rem; }
 .therapy-photo-credit { padding-bottom: 24px; font-size: .85rem; }
+.therapy-article h3 { margin: 1em 0 .4em; }
+.therapy-article section[id] { scroll-margin-top: 100px; }
+.therapy-article nav ul { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; list-style: none; }
+.therapy-article details { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.therapy-article summary { cursor: pointer; font-weight: 700; }
 .therapy-detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr); align-items: start; gap: clamp(24px, 6vw, 80px); }
 .therapy-article { max-width: 840px; }
 .therapy-detail h2, .therapy-article h2 { font-size: clamp(1.25rem, 3vw, 1.75rem); margin: 1.25em 0 .4em; }
@@ -421,6 +426,14 @@ body:has(.product-dialog[open]) { overflow: hidden; }
 .home-brand img { object-fit: contain; }
 .home-brand strong { font-size: 1.19rem; }
 .home-brand small { font-size: .8rem; letter-spacing: .02em; }
+.header-brand { flex: 0 1 auto; min-width: 0; }
+.header-brand > :first-child { flex-shrink: 0; }
+.header-brand .brand-specialty {
+  font-size: .72rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: 650;
+}
 .home-hero {
   color: #fffbed;
   background: radial-gradient(ellipse at 85% 0%, #35654b, transparent 55%), linear-gradient(115deg, #102e23, #1b4835);
@@ -2704,13 +2717,6 @@ body:has(.product-dialog[open]) { overflow: hidden; }
   .modal-header { position: static; }
 }
 
-.services-page .page-hero {
-  background: linear-gradient(115deg, #123d2e, #216346 72%, #307451);
-  color: #fff;
-  border-bottom: 0;
-}
-.services-page .page-hero :is(h1, p, .breadcrumbs, .breadcrumbs a) { color: inherit; }
-.services-page .page-hero p { color: #e5f3e9; }
 .service-index-intro { margin-bottom: 24px; }
 .service-index-intro p { margin-top: 8px; color: var(--muted); }
 .service-category-grid { display: grid; gap: 18px; }

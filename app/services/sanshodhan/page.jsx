@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function SanshodhanPage() {
   return (
-    <div className="clinic-collection">
+    <div className="clinic-collection services-page">
       <PageHero title="Sanshodhan" desc="Explore Panchakarma procedures and allied Ayurvedic therapies. Select a therapy for details or to book a consultation." />
       <section className="section shell therapy-list" aria-label="Sanshodhan therapies">
         {therapies.map((therapy) => (
@@ -27,7 +27,7 @@ export default function SanshodhanPage() {
           </ServiceLink>
         ))}
       </section>
-      <p className="shell therapy-photo-credit">Illustrative therapy images from <a href="https://www.chandigarhayurvedcentre.com/panchkarma-services/">Chandigarh Ayurved Centre</a>.</p>
+      <p className="shell therapy-photo-credit">Illustrative therapy images credited to Chandigarh Ayurved Centre.</p>
     </div>
   );
 }

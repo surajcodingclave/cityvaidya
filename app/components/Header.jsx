@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
@@ -46,18 +45,27 @@ export default function Header() {
       }
     }}>
       <div className="shell nav-row">
-        {useClinicHeader ? <Link className="brand home-brand" href="/">
-          <Image src="/home/logo.webp" alt="" width={64} height={43} loading="eager" />
-          <span><strong>City Vaidya Clinic</strong><small>Since 2020</small></span>
-        </Link> : <Brand />}
+        <Brand useClinicLogo={useClinicHeader} />
         <button ref={menuButton} className="menu-toggle icon-button" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="primary-nav" onClick={() => setOpenedOn(open ? null : pathname)}>
           <Icon name={open ? 'close' : 'menu'} />
         </button>
         <nav id="primary-nav" aria-label="Main navigation" className={open ? 'navigation is-open' : 'navigation'}>
           {menu.map(([label, href]) => href === '/services' ? (
-            <details key={pathname} ref={servicesMenu} className="services-menu" onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
-            }}>
+            <details key={pathname} ref={servicesMenu} className="services-menu"
+              onPointerEnter={(event) => {
+                if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 981px) and (hover: hover)').matches) {
+                  event.currentTarget.open = true;
+                }
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 981px) and (hover: hover)').matches
+                  && !event.currentTarget.contains(document.activeElement)) {
+                  event.currentTarget.open = false;
+                }
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+              }}>
               <summary data-active={pathname.startsWith('/services/')}>{label}</summary>
               <div className="services-menu-links">
                 {serviceNavigation.map(([name, url]) => (

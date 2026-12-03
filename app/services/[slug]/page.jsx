@@ -7,14 +7,6 @@ import Image from 'next/image';
 import Appointment from '../../components/Appointment';
 import { getService } from '../../lib/site-content';
 
-const ayurvedaPageSlugs = {
-  'cervical-spondylosis': 'cervical',
-  'irritable-bowel-syndrome-ibs': 'irritable-bowel-syndrome',
-  'polycystic-ovarian-disease': 'pcod-pcos',
-  'chronic-laryngitis': 'laryngitis',
-  'urinary-tract-infection-uti': 'urinary-tract-infection',
-};
-
 const services = conditions.map((name, index) => ({
   name,
   slug: conditionSlug(name),
@@ -56,14 +48,12 @@ export default async function ServiceDetailPage({ params }) {
   }
 
   const { name, category, details } = service;
-  const [overview, symptoms, causes, guide, care] = details;
-  const guideUrl = guide.startsWith('https://') ? guide : 'https://www.nhs.uk/conditions/' + guide + '/';
-  const ayurvedaUrl = 'https://drshardaayurveda.com/pages/' + (ayurvedaPageSlugs[slug] ?? slug);
+  const [overview, symptoms, causes, , care] = details;
   const enquiry = whatsapp('Hello City Vaidya Clinic, I would like to ask about a consultation for ' + name + '.');
 
   return (
     <ConditionDetail name={name} category={category} image={managed?.image || `/services/cards/${slug}.webp`}
       overview={overview} symptoms={symptoms} causes={causes} assessment={conditionAssessment[name]}
-      care={care} enquiry={enquiry} guideUrl={guideUrl} ayurvedaUrl={ayurvedaUrl} />
+      care={care} enquiry={enquiry} />
   );
 }
