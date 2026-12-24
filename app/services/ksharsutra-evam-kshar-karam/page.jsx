@@ -1,4 +1,5 @@
-﻿import Appointment from '../../components/Appointment';
+﻿import Image from 'next/image';
+import Appointment from '../../components/Appointment';
 import { PageHero } from '../../components/UI';
 
 export const metadata = {
@@ -19,6 +20,9 @@ export default function KsharsutraPage() {
     <div className="clinic-collection services-page">
       <PageHero title="Ksharsutra evam Kshar Karam" desc="Understand these Ayurvedic anorectal procedures, how suitability is assessed, and what follow-up may involve." />
       <article className="section shell therapy-article">
+        <figure className="ksharsutra-banner">
+          <Image src="/services/ksharsutra-evam-kshar-karam.webp" alt="Ksharsutra classical Ayurvedic treatment for fistula-in-ano" width={1024} height={682} sizes="(max-width: 840px) 92vw, 840px" priority />
+        </figure>
         <nav aria-label="On this page">
           <ul>{sections.map(([label, id]) => <li key={id}><a href={'#' + id}>{label}</a></li>)}</ul>
         </nav>

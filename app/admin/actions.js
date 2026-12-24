@@ -8,11 +8,28 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { conditions } from '../clinic';
 import { conditionSlug } from '../services/condition-slug';
-import { adminCookie, isAdmin, setAdminSession, verifyPassword } from '../lib/admin-auth';
+import { adminCookie, isAdmin, setAdminSession, verifyLogin } from '../lib/admin-auth';
 import { database } from '../lib/database';
+import { clearLoginFailures, loginBlocked, loginKey, recordLoginFailure } from '../lib/login-limit';
 
 export async function login(form) {
-  if (!verifyPassword(form.get('password'))) redirect('/admin?notice=login');
+  const key = await loginKey('admin');
+  if (loginBlocked(key) || !verifyLogin(form.get('username'), form.get('password'))) {
+    recordLoginFailure(key);
+    redirect('/admin?notice=login');
+  }
+  clearLoginFailures(key);
+  await setAdminSession();
+  redirect('/admin');
+}
+
+export async function loginFromPortal(form) {
+  const key = await loginKey('admin');
+  if (loginBlocked(key) || !verifyLogin(form.get('username'), form.get('password'))) {
+    recordLoginFailure(key);
+    redirect('/login?role=admin&notice=admin');
+  }
+  clearLoginFailures(key);
   await setAdminSession();
   redirect('/admin');
 }
@@ -60,7 +77,18 @@ async function imageUpload(file) {
   return { image: asset.secure_url, imagePublicId: asset.public_id };
 }
 
-async function change(operation, paths) {
+const sections = new Set(['overview', 'bookings', 'orders', 'charges', 'gallery', 'services']);
+
+function adminUrl(notice, form) {
+  const params = new URLSearchParams();
+  if (notice) params.set('notice', notice);
+  const section = field(form, 'section');
+  if (sections.has(section)) params.set('section', section);
+  const query = params.toString();
+  return '/admin' + (query ? '?' + query : '');
+}
+
+async function change(form, operation, paths) {
   if (!await isAdmin()) redirect('/admin');
   let notice = 'saved';
   try {
@@ -69,11 +97,11 @@ async function change(operation, paths) {
   } catch (error) {
     notice = ['upload', 'invalid', 'exists', 'cloudinarySetup', 'cloudinaryUpload'].includes(error.message) ? error.message : 'database';
   }
-  redirect('/admin?notice=' + notice);
+  redirect(adminUrl(notice, form));
 }
 
 export async function updatePrices(form) {
-  return change(async db => {
+  return change(form, async db => {
     const prices = Object.fromEntries(['audio', 'video', 'opd'].map(id => [id, Number(field(form, id))]));
     if (Object.values(prices).some(price => !Number.isSafeInteger(price) || price < 1 || price > 100000)) throw new Error('invalid');
     await db.collection('settings').updateOne({ _id: 'prices' }, { $set: { prices } }, { upsert: true });
@@ -81,7 +109,7 @@ export async function updatePrices(form) {
 }
 
 export async function addGallery(form) {
-  return change(async db => {
+  return change(form, async db => {
     const alt = field(form, 'alt');
     if (!alt || alt.length > 160) throw new Error('invalid');
     const asset = await imageUpload(form.get('image'));
@@ -90,7 +118,7 @@ export async function addGallery(form) {
 }
 
 export async function removeGallery(form) {
-  return change(async db => {
+  return change(form, async db => {
     const id = field(form, 'id');
     if (!/^[a-f0-9]{24}$/.test(id)) throw new Error('invalid');
     await db.collection('gallery').deleteOne({ _id: new ObjectId(id) });
@@ -98,7 +126,7 @@ export async function removeGallery(form) {
 }
 
 export async function addService(form) {
-  return change(async db => {
+  return change(form, async db => {
     const name = field(form, 'name');
     const description = field(form, 'description');
     const slug = conditionSlug(name);
@@ -115,8 +143,41 @@ export async function addService(form) {
   }, ['/', '/services', '/services/[slug]']);
 }
 
+export async function deleteBooking(form) {
+  return change(form, async db => {
+    const id = field(form, 'id');
+    if (!id || id.length > 80) throw new Error('invalid');
+    const result = await db.collection('bookings').deleteOne({ id });
+    if (!result.deletedCount) throw new Error('invalid');
+  }, ['/admin']);
+}
+
+export async function updateService(form) {
+  return change(form, async db => {
+    const slug = field(form, 'slug');
+    const name = field(form, 'name');
+    const description = field(form, 'description');
+    if (!slug || !name || name.length > 90 || !description || description.length > 1500) throw new Error('invalid');
+    const services = db.collection('services');
+    const existing = await services.findOne({ _id: slug });
+    if (!existing) throw new Error('invalid');
+    await services.updateOne({ _id: slug }, { $set: { name, description } });
+  }, ['/', '/services', '/services/[slug]']);
+}
+
+export async function updateOrderStatus(form) {
+  return change(form, async db => {
+    const id = field(form, 'id');
+    const status = field(form, 'status');
+    if (!/^ORD-[A-F0-9]{8}$/.test(id) || !['accepted', 'rejected'].includes(status)) throw new Error('invalid');
+    const order = await db.collection('orders').findOne({ _id: id });
+    if (!order || order.status !== 'pending') throw new Error('invalid');
+    await db.collection('orders').updateOne({ _id: id }, { $set: { status, decidedAt: new Date().toISOString() } });
+  }, ['/account']);
+}
+
 export async function updateServiceImage(form) {
-  return change(async db => {
+  return change(form, async db => {
     const slug = field(form, 'slug');
     const services = db.collection('services');
     const builtIn = conditions.find(name => conditionSlug(name) === slug);

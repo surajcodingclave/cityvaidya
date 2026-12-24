@@ -22,7 +22,7 @@ export default function Footer() {
 
       <nav className="footer-navigation" aria-labelledby="footer-navigation-title">
         <h2 id="footer-navigation-title">Explore</h2>
-        <ul>{homeNavigation.map(([label, href]) => <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>)}</ul>
+        <ul>{[...homeNavigation, ['Account', '/account']].map(([label, href]) => <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>)}</ul>
       </nav>
 
       <div className="footer-contact">

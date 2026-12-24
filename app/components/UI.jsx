@@ -31,12 +31,12 @@ export function WhatsAppIcon() {
 export function Brand({ useClinicLogo }) {
   return <Link className={useClinicLogo ? 'brand header-brand home-brand' : 'brand header-brand'} href="/" aria-label="City Vaidya Clinic home">
     {useClinicLogo
-      ? <Image src="/home/logo.webp" alt="" width={64} height={43} loading="eager" />
+      ? <Image src="/home/logo.webp" alt="" width={92} height={62} loading="eager" />
       : <span className="brand-mark"><Icon name="leaf" /></span>}
     <span>
       <strong>City Vaidya Clinic</strong>
-      <small className="brand-specialty">Ayurveda Panchkarma and Kshar Sutra Centre</small>
-      <small>Since 2020</small>
+      <small className="brand-specialty" lang="hi">(<span className="brand-dot">.</span><span>आयुर्वेद</span><span className="brand-dot">.</span><span>पंचकर्म</span><span className="brand-dot">.</span><span>क्षारसूत्र</span>)</small>
+      <small className="brand-since">Since 2020</small>
     </span>
   </Link>;
 }

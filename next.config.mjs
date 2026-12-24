@@ -6,7 +6,7 @@ const contentSecurityPolicy = [
   "form-action 'self' https://wa.me",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://res.cloudinary.com",
   "frame-src https://www.google.com https://maps.google.com",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",

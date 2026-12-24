@@ -5,7 +5,7 @@ export const metadata = { title: 'Shop', description: 'Browse Ayurvedic products
 
 export default function Page() {
   return <div className="shop-page">
-    <PageHero title="Ayurvedic shop" desc="Browse the clinic’s product kits. Confirm availability, delivery and payment with the team on WhatsApp." />
+    <PageHero title="Ayurvedic shop" desc="Choose a kit, sign in, and send your delivery details. The clinic reviews the order before accepting it." />
     <section className="section shell" aria-label="Products">
       <ShopCatalog />
     </section>

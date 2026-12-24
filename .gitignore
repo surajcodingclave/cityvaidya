@@ -7,3 +7,5 @@
 *.log
 .vercel/
 /data/bookings.json
+.data/
+

@@ -28,7 +28,7 @@ export default async function Home() {
         <div className="botanical-image"><Image src="/ayurveda.webp" width={445} height={295} alt="Ayurvedic herbs and wooden mortar and pestle" sizes="(max-width: 760px) 85vw, 445px" /></div>
         <div className="home-copy">
           <h2>Why Choose Ayurveda</h2>
-          <p className="home-verse">“HITAHITAM SUKHAM DUKHAM AAYH TASYA HITAHITAM|<br />MANAM CA TACCA YATROKTAM AYURVEDA SA UCHYATE||”</p>
+          <p className="home-verse" lang="sa">“हिताहितं सुखं दुःखमायुस्तस्य हिताहितम्।<br />मानं च तच्च यत्रोक्तमायुर्वेदः स उच्यते॥”</p>
           <p>In this materialistic world, AYURVEDA is new LIGHT although it is the oldest healing of science. In Sanskrit, Ayurveda means “THE SCIENCE OF LIFE.” Ayurvedic knowledge was originated more than 5000 years ago in India, and is called as “MOTHER OF HEALINGS.” Ayurveda works on three principles of energies i.e. VATA PITTA and KAPHA. Which are present in all human beings and works to control the various system of human anatomy and physiology.</p>
           <ul className="home-doshas"><li>VATA for MOVEMENTS</li><li>PITTA for DIGESTION</li><li>KAPHA for NOURISHMENT</li></ul>
           <details className="home-read-more">

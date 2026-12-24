@@ -8,11 +8,12 @@ import { homeNavigation } from '../home-content';
 import { serviceNavigation } from '../services/service-navigation';
 import { Brand, Icon } from './UI';
 
-export default function Header() {
+export default function Header({ customer }) {
   const pathname = usePathname();
   const showClinicTagline = ['/about-us', '/services', '/gallery', '/shop'].includes(pathname)
     || pathname.startsWith('/product/') || serviceNavigation.some(([, href]) => pathname === href || pathname.startsWith(href + '/'));
   const useClinicHeader = pathname === '/' || showClinicTagline;
+  const useClinicLogo = useClinicHeader || pathname === '/login' || pathname === '/account' || pathname.startsWith('/account/');
   const [openedOn, setOpenedOn] = useState(null);
   const menuButton = useRef(null);
   const servicesMenu = useRef(null);
@@ -45,13 +46,13 @@ export default function Header() {
       }
     }}>
       <div className="shell nav-row">
-        <Brand useClinicLogo={useClinicHeader} />
+        <Brand useClinicLogo={useClinicLogo} />
         <button ref={menuButton} className="menu-toggle icon-button" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="primary-nav" onClick={() => setOpenedOn(open ? null : pathname)}>
           <Icon name={open ? 'close' : 'menu'} />
         </button>
         <nav id="primary-nav" aria-label="Main navigation" className={open ? 'navigation is-open' : 'navigation'}>
           {menu.map(([label, href]) => href === '/services' ? (
-            <details key={pathname} ref={servicesMenu} className="services-menu"
+            <details key={href} ref={servicesMenu} className="services-menu"
               onPointerEnter={(event) => {
                 if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 981px) and (hover: hover)').matches) {
                   event.currentTarget.open = true;
@@ -77,6 +78,9 @@ export default function Header() {
               </div>
             </details>
           ) : <Link key={href} href={href} aria-current={(pathname === href || (href === '/shop' && pathname.startsWith('/product/'))) ? 'page' : undefined} onClick={() => setOpenedOn(null)}>{label}</Link>)}
+          <Link className="button nav-login" href={customer ? '/account' : '/login'} onClick={() => setOpenedOn(null)}>
+            {customer ? 'Account' : 'Login'}
+          </Link>
           <div className="header-social" aria-label="Connect with City Vaidya Clinic">
             {headerSocials.map(([label, icon, href]) => <a key={label} href={href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href={`/social-icons.svg#${icon}`} /></svg>

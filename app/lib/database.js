@@ -1,8 +1,10 @@
 import { MongoClient } from 'mongodb';
+import { localDatabase } from './local-database';
 
 let connection;
+let mode;
 
-export async function database() {
+async function mongo() {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error('MongoDB is not configured.');
   if (!connection) {
@@ -14,4 +16,21 @@ export async function database() {
     });
   }
   return (await connection).db(process.env.MONGODB_DATABASE || 'city_vaidya');
+}
+
+export async function database() {
+  if (mode === 'local') return localDatabase();
+  try {
+    const db = await mongo();
+    mode = 'mongodb';
+    return db;
+  } catch {
+    mode = 'local';
+    return localDatabase();
+  }
+}
+
+export async function databaseMode() {
+  await database();
+  return mode;
 }

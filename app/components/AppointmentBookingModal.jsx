@@ -37,7 +37,7 @@ export const CONSULTATION_PLANS = [
   },
 ];
 
-export default function AppointmentBookingModal({ isOpen, onClose, defaultConcern = '' }) {
+export default function AppointmentBookingModal({ isOpen, onClose, defaultConcern = '', customer = null }) {
   const [prices, setPrices] = useClinicPrices();
   const [plan, setSelectedPlan] = useState(CONSULTATION_PLANS[1]);
   const selectedPlan = { ...plan, price: prices[plan.id] };
@@ -48,8 +48,8 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
   const [isLoadingSlots, setIsLoadingSlots] = useState(false);
 
   // Form inputs
-  const [patientName, setPatientName] = useState('');
-  const [patientPhone, setPatientPhone] = useState('');
+  const [patientName, setPatientName] = useState(customer?.name || '');
+  const [patientPhone, setPatientPhone] = useState(customer?.phone || '');
   const [healthConcern, setHealthConcern] = useState(defaultConcern);
   const [patientMessage, setPatientMessage] = useState('');
 
@@ -77,6 +77,12 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
       setHealthConcern(defaultConcern);
     }
   }, [defaultConcern]);
+
+  useEffect(() => {
+    if (!customer) return;
+    setPatientName(current => current || customer.name || '');
+    setPatientPhone(current => current || customer.phone || '');
+  }, [customer]);
 
   // Fetch booked slots whenever the date changes
   useEffect(() => {
@@ -111,7 +117,11 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
     };
   }, [bookingDate]);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (isOpen && !customer) window.location.assign('/login?next=' + encodeURIComponent(window.location.pathname + '?book=1'));
+  }, [isOpen, customer]);
+
+  if (!isOpen || !customer) return null;
 
   // Handle Step 1 -> Continue to payment
   function handleProceedToPayment(e) {
@@ -174,11 +184,14 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
         setSelectedSlot('');
         setBookedSlots(current => [...current, selectedSlot]);
       }
+      if (result.login) {
+        window.location.assign('/login?next=' + encodeURIComponent(window.location.pathname + '?book=1'));
+        return;
+      }
       if (!response.ok || !result.success) throw new Error(result.message || 'Checkout could not be completed.');
       setPaymentResult(result);
       setConfirmedBooking(result.booking);
       setStep(3);
-      window.location.assign(result.whatsappUrl);
     } catch (error) {
       setErrorMessage(error.message || 'Checkout could not be completed.');
     } finally {
@@ -536,9 +549,9 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
             <div className="success-icon-wrap">
               <span>✓</span>
             </div>
-            <h3 className="success-title">Test appointment reserved</h3>
+            <h3 className="success-title">Payment done. Slot booked.</h3>
             <p className="success-subtitle">
-              Your slot was saved as a test booking. No money was collected.
+              Your paid appointment is saved and sent to the clinic admin panel.
             </p>
 
             <div className="booking-receipt-card">
@@ -547,7 +560,7 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
                   <small>BOOKING ID</small>
                   <strong>{confirmedBooking.id}</strong>
                 </div>
-                <span className="receipt-status-badge">{paymentResult?.status === 'TEST_PAID' ? 'TEST ONLY' : 'REQUEST RECEIVED'}</span>
+                <span className="receipt-status-badge">{paymentResult?.status === 'TEST_PAID' ? 'PAYMENT DONE' : 'REQUEST RECEIVED'}</span>
               </div>
               <div className="receipt-body">
                 <div className="receipt-item">
@@ -591,6 +604,7 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
 
             <div className="success-actions">
               <a className="button" href={paymentResult.whatsappUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Open WhatsApp</a>
+              <a className="button button-secondary" href="/account">View my bookings</a>
               <button
                 type="button"
                 className="button button-secondary"

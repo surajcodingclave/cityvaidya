@@ -4,6 +4,7 @@ import { database } from '../../lib/database';
 import { availableTime, planTypes, validDate } from '../../lib/booking-config';
 import { getPrices } from '../../lib/site-content';
 import { bookingWhatsApp, sendBookingNotification } from '../../lib/booking-whatsapp';
+import { currentCustomer } from '../../lib/customer-auth';
 
 function json(body, status = 200) {
   return NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -17,6 +18,8 @@ function receipt(booking) {
 
 export async function POST(request) {
   if (process.env.PAYMENT_MODE !== 'mock') return json({ message: 'Test checkout is disabled.' }, 503);
+  const customer = await currentCustomer();
+  if (!customer) return json({ message: 'Sign in to pay and book this slot.', login: true }, 401);
   const payload = await request.json().catch(() => null);
   const { planId, name, phone, price, date, timeSlot, paymentMethod, requestId, concern = '', message = '' } = payload || {};
   if (!Object.hasOwn(planTypes, planId) || typeof name !== 'string' || name.trim().length < 2 || name.length > 100 ||
@@ -42,7 +45,8 @@ export async function POST(request) {
     const booking = {
       _id: slotKey, requestId, id: 'BK-' + randomUUID(), name: name.trim(), phone, planId,
       consultationType: planTypes[planId], price, date, timeSlot, paymentMethod,
-      paymentId: 'TEST_' + randomUUID(), status: 'test', concern: concern.trim(), message: message.trim(),
+      paymentId: 'TEST_' + randomUUID(), status: 'paid', paymentStatus: 'paid', concern: concern.trim(), message: message.trim(),
+      customerId: customer._id, accountPhone: customer.phone,
       createdAt: new Date().toISOString(), notification: 'pending',
     };
     try {

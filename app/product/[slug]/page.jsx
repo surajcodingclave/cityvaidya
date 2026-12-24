@@ -27,7 +27,8 @@ export default async function Page({ params }) {
       <div>
         <p className="eyebrow">{product.category}</p><p className="price">{formatPrice(product.price)}</p>
         <p>{product.description} Please consult the clinic before starting a new product.</p>
-        <a className="button" href={productOrder(product)}><WhatsAppIcon /> Order on WhatsApp</a>
+        <Link className="button" href={'/order/' + product.slug}>Place order</Link>
+        <a className="button button-secondary" href={productOrder(product)}><WhatsAppIcon /> Ask on WhatsApp</a>
         <p className="shop-note"><Link className="text-link" href="/refund_returns">Refund and returns policy</Link></p>
       </div>
     </section>

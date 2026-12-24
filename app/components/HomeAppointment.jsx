@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useClinicPrices } from '../lib/use-clinic-prices';
 import dynamic from 'next/dynamic';
 import { whatsapp } from '../clinic';
@@ -14,7 +14,24 @@ const consultationTypes = [['Video Consultation', 'calendar'], ['Audio Consultat
 export default function HomeAppointment({ showError, source = 'home#2aab288', selectedConcern = '', messageProps }) {
   const [prices] = useClinicPrices();
   const [modalOpen, setModalOpen] = useState(false);
+  const [customer, setCustomer] = useState(null);
   const problem = { Insomnia: problems[1], Obesity: problems[2] }[selectedConcern] || (selectedConcern ? 'Other' : problems[0]);
+
+  async function openBooking() {
+    const response = await fetch('/api/account', { cache: 'no-store' });
+    const data = await response.json().catch(() => ({}));
+    if (!data.customer) {
+      const next = encodeURIComponent(window.location.pathname + '?book=1');
+      window.location.assign('/login?next=' + next);
+      return;
+    }
+    setCustomer(data.customer);
+    setModalOpen(true);
+  }
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('book') === '1') openBooking();
+  }, []);
 
   return (
     <>
@@ -51,11 +68,18 @@ export default function HomeAppointment({ showError, source = 'home#2aab288', se
               <span className="launch-tag">Appointment booking · Test mode</span>
               <h3>Consult Dr. Sanjay Singh</h3>
               <p>
-                Try the booking flow for <strong>Audio Calling (₹{prices.audio})</strong>, <strong>Video Calling (₹{prices.video})</strong>, or <strong>In-Clinic OPD (₹{prices.opd})</strong>.
+                Sign in, choose a slot, and pay for <strong>Audio Calling (₹{prices.audio})</strong>, <strong>Video Calling (₹{prices.video})</strong>, or <strong>In-Clinic OPD (₹{prices.opd})</strong>. The slot is booked only after payment.
               </p>
             </div>
 
             <div className="launch-features-list">
+              <div className="launch-feat">
+                <span className="feat-check">✓</span>
+                <div>
+                  <strong>Login required</strong>
+                  <small>Sign in first, then pay. The slot is reserved only after payment is done.</small>
+                </div>
+              </div>
               <div className="launch-feat">
                 <span className="feat-check">✓</span>
                 <div>
@@ -75,10 +99,10 @@ export default function HomeAppointment({ showError, source = 'home#2aab288', se
             <button
               type="button"
               className="button button-accent launch-booking-btn"
-              onClick={() => setModalOpen(true)}
+              onClick={openBooking}
             >
               <Icon name="calendar" />
-              <span>Book a test appointment</span>
+              <span>Book appointment</span>
             </button>
 
             <div className="home-quick-whatsapp-wrap">
@@ -101,6 +125,7 @@ export default function HomeAppointment({ showError, source = 'home#2aab288', se
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         defaultConcern={selectedConcern}
+        customer={customer}
       />}
     </>
   );

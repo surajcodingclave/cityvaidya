@@ -48,7 +48,15 @@
 .content h2 { margin-bottom: 13px; color: #16392d; font-size: clamp(1.85rem, 4vw, 2.8rem); }
 .content p { max-width: 75ch; }
 .intro { max-width: 770px; }
-.intro p + p, .ayurveda p + p { margin-top: 10px; }
+.intro p + p, .ayurveda p + p, .nidan p + p, .lakshan p + p { margin-top: 10px; }
+.kicker { margin-bottom: 6px; color: var(--eczema-green); font-size: .82rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.nidan, .lakshan { padding: clamp(17px, 3vw, 30px); border: 1px solid var(--eczema-line); border-radius: 18px; }
+.nidan { background: #f8f3e6; }
+.lakshan { background: #fff; }
+.nidan ul, .lakshan ul { margin: 14px 0 0; padding-inline-start: 20px; color: var(--muted); max-width: 75ch; }
+.nidan li + li, .lakshan li + li { margin-top: 7px; }
+.note { margin-top: 14px; }
+.detailGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .typeGrid, .split { display: grid; gap: 14px; }
 .typeGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .typeCard, .split > section, .care { padding: clamp(17px, 3vw, 30px); border: 1px solid var(--eczema-line); border-radius: 18px; }
@@ -71,7 +79,7 @@
 .faq summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .faq details p { padding: 0 4px 15px; }
 @media (max-width: 720px) {
-  .heroGrid, .typeGrid, .split { grid-template-columns: minmax(0, 1fr); }
+  .heroGrid, .typeGrid, .split, .detailGrid { grid-template-columns: minmax(0, 1fr); }
   .heroImage { max-width: none; justify-self: stretch; max-height: 330px; }
   .sectionNav a { padding-inline: 8px; }
 }

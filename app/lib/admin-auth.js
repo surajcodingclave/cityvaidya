@@ -5,18 +5,31 @@ export const adminCookie = 'clinic_admin';
 const lifetime = 8 * 60 * 60;
 
 function equal(left, right) {
-  const a = Buffer.from(left);
-  const b = Buffer.from(right);
+  const a = Buffer.from(String(left));
+  const b = Buffer.from(String(right));
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export function verifyPassword(password) {
-  const expected = process.env.CLINIC_ADMIN_PASSWORD;
-  return expected?.length >= 16 && typeof password === 'string' && equal(password, expected);
+function adminUsername() {
+  return process.env.CLINIC_ADMIN_USERNAME || 'admin';
+}
+
+function adminPassword() {
+  return process.env.CLINIC_ADMIN_PASSWORD || '';
+}
+
+export function verifyLogin(username, password) {
+  const expectedUser = adminUsername();
+  const expectedPassword = adminPassword();
+  return expectedPassword.length >= 16
+    && typeof username === 'string'
+    && typeof password === 'string'
+    && equal(username.trim(), expectedUser)
+    && equal(password, expectedPassword);
 }
 
 function signature(expires) {
-  return createHmac('sha256', process.env.CLINIC_ADMIN_PASSWORD).update('admin:' + expires).digest('hex');
+  return createHmac('sha256', adminPassword()).update('admin:' + expires).digest('hex');
 }
 
 export async function setAdminSession() {
@@ -28,7 +41,7 @@ export async function setAdminSession() {
 }
 
 export async function isAdmin() {
-  if (!process.env.CLINIC_ADMIN_PASSWORD || process.env.CLINIC_ADMIN_PASSWORD.length < 16) return false;
+  if (adminPassword().length < 16) return false;
   const [expires, signed] = ((await cookies()).get(adminCookie)?.value || '').split('.');
   return /^\d+$/.test(expires) && Number(expires) > Date.now() / 1000 &&
     typeof signed === 'string' && equal(signed, signature(expires));

@@ -3,8 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
-import { formatPrice, productOrder, products } from '../clinic';
-import { Icon, WhatsAppIcon } from './UI';
+import { formatPrice, products } from '../clinic';
+import { Icon } from './UI';
 
 export default function ShopCatalog() {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -109,9 +109,9 @@ export default function ShopCatalog() {
                   <p className="spotlight-text">{item.description}</p>
                   <div className="spotlight-footer">
                     <span className="spotlight-price">{formatPrice(item.price)}</span>
-                    <a className="button button-accent spotlight-btn" href={productOrder(item)}>
-                      <WhatsAppIcon /> Order Now
-                    </a>
+                    <Link className="button button-accent spotlight-btn" href={`/order/${item.slug}`}>
+                      Order now
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -263,9 +263,9 @@ export default function ShopCatalog() {
                   <span className="delivery-note">Free WhatsApp Enquiry</span>
                 </div>
                 <div className="product-card-actions">
-                  <a className="button" href={productOrder(product)}>
-                    <WhatsAppIcon /> Enquire & Order
-                  </a>
+                  <Link className="button" href={`/order/${product.slug}`}>
+                    Place order
+                  </Link>
                   <Link className="button button-outline view-details-btn" href={`/product/${product.slug}`}>
                     Details
                   </Link>
@@ -344,9 +344,9 @@ export default function ShopCatalog() {
                 </button>
                 <div className="preview-order-cta">
                   <span className="price">{formatPrice(preview.price)}</span>
-                  <a className="button" href={productOrder(preview)}>
-                    <WhatsAppIcon /> Order on WhatsApp
-                  </a>
+                  <Link className="button" href={`/order/${preview.slug}`}>
+                    Place order
+                  </Link>
                 </div>
               </div>
             </>

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Appointment from '../components/Appointment';
 import { Icon, WhatsAppIcon } from '../components/UI';
+import { conditionComplete } from './condition-complete';
 import { conditionFaqs } from './condition-faqs';
 import { conditionGuides } from './condition-guides';
 import styles from './condition-detail.module.css';
@@ -99,13 +100,17 @@ const eczemaQuestions = [
 
 export default function ConditionDetail({ name, category, image, overview, symptoms, causes, assessment, care, enquiry }) {
   const isEczema = name === 'Eczema';
+  const complete = conditionComplete[name];
   const patterns = isEczema ? eczemaTypes : conditionPatterns[name];
-  const term = traditionalTerms[name];
+  const term = complete?.term || traditionalTerms[name];
   const questions = isEczema ? eczemaQuestions : conditionFaqs[name];
   const practicalGuide = conditionGuides[name];
   const sectionLinks = [
-    ['Overview', 'overview'], ...(patterns ? [[isEczema ? 'Types' : 'Common patterns', 'types']] : []),
-    ['Symptoms', 'symptoms'], [isEczema ? 'Triggers' : 'Causes', 'causes'],
+    ['Overview', 'overview'],
+    ['Nidan', 'nidan'],
+    ['Lakshan', 'lakshan'],
+    ['Details', 'details'],
+    ...(patterns ? [[isEczema ? 'Types' : 'Common patterns', 'types']] : []),
     ...(practicalGuide ? [['Practical guide', 'practical-guide']] : []),
     ['Care options', 'care'], ['Ayurveda', 'ayurveda'], ['FAQ', 'faq'],
   ];
@@ -123,9 +128,11 @@ export default function ConditionDetail({ name, category, image, overview, sympt
             <div>
               <p className={styles.label}>{category}</p>
               <h1>{name}</h1>
-              <p className={styles.lead}>{isEczema
-                ? 'Understand your flare-ups and discuss a skin care plan with City Vaidya Clinic.'
-                : 'Discuss your symptoms with City Vaidya Clinic in Kanpur, by phone or by video.'}</p>
+              <p className={styles.lead}>{complete
+                ? 'Read the nidan, lakshan and detailed notes, then discuss your symptoms with City Vaidya Clinic.'
+                : isEczema
+                  ? 'Understand your flare-ups and discuss a skin care plan with City Vaidya Clinic.'
+                  : 'Discuss your symptoms with City Vaidya Clinic in Kanpur, by phone or by video.'}</p>
               <div className={styles.actions}>
                 <a className="button" href="#appointment"><Icon name="calendar" /> Book consultation</a>
                 <a className="button button-secondary" href={enquiry} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Ask on WhatsApp</a>
@@ -146,9 +153,36 @@ export default function ConditionDetail({ name, category, image, overview, sympt
       <div className={`shell ${styles.content}`}>
         <section className={styles.intro} id="condition-overview">
           <h2>{isEczema ? 'What is eczema?' : 'Condition overview'}</h2>
-          <p>{overview}</p>
+          <p>{complete?.overview || overview}</p>
           {isEczema && <p>Atopic eczema often starts in childhood and can also affect adults. Flare-ups can interrupt sleep, and scratching can leave the skin sore or broken.</p>}
         </section>
+
+        <section className={styles.nidan} id="condition-nidan">
+          <p className={styles.kicker}>Nidan</p>
+          <h2>Causes and contributing factors</h2>
+          <p>{complete?.nidanIntro || causes}</p>
+          {complete?.nidan && <ul>{complete.nidan.map(item => <li key={item}>{item}</li>)}</ul>}
+          {complete?.ayurvedaNidan && <p className={styles.note}>{complete.ayurvedaNidan}</p>}
+        </section>
+
+        <section className={styles.lakshan} id="condition-lakshan">
+          <p className={styles.kicker}>Lakshan</p>
+          <h2>Signs and symptoms</h2>
+          <p>{complete?.lakshanIntro || symptoms}</p>
+          {complete?.lakshan && <ul>{complete.lakshan.map(item => <li key={item}>{item}</li>)}</ul>}
+        </section>
+
+        {complete?.details && <section id="condition-details">
+          <h2>Detailed information</h2>
+          <div className={styles.detailGrid}>
+            {complete.details.map(([title, text]) => (
+              <article className={styles.typeCard} key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>}
 
         {patterns && <section id="condition-types">
           <h2>{isEczema ? 'Types of eczema' : 'Common types and patterns'}</h2>
@@ -161,28 +195,6 @@ export default function ConditionDetail({ name, category, image, overview, sympt
             ))}
           </div>
         </section>}
-
-        <div className={styles.split}>
-          <section id="condition-symptoms">
-            <h2>Signs and symptoms</h2>
-            <p>{symptoms}</p>
-            {isEczema && <ul>
-              <li>Persistent itching, sometimes enough to wake you at night</li>
-              <li>Rough, scaly or thickened patches that may change colour</li>
-              <li>Cracking, soreness or bleeding when the skin breaks</li>
-              <li>Swelling, warmth or crusting that can signal a complication</li>
-            </ul>}
-          </section>
-          <section id="condition-causes">
-            <h2>{isEczema ? 'What can trigger a flare?' : 'Causes and risk factors'}</h2>
-            <p>{causes}</p>
-            {isEczema && <ul>
-              <li>Family history of eczema, asthma or hay fever can increase susceptibility</li>
-              <li>Soaps, detergents, rough fabrics and some allergens can irritate the skin</li>
-              <li>Heat, changes in temperature and stress can worsen symptoms</li>
-            </ul>}
-          </section>
-        </div>
 
         {practicalGuide && (
           <section id="condition-practical-guide">
