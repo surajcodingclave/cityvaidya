@@ -52,27 +52,25 @@ svg { flex: none; vertical-align: middle; }
 .utility a:hover { text-decoration: underline; }
 .utility svg { width: 15px; height: 15px; }
 .clinic-utility { overflow: hidden; }
-.utility-marquee { overflow: hidden; width: 100%; }
-.utility-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: utility-slide 36s linear infinite;
-}
-.utility-marquee-track:hover { animation-play-state: paused; }
-.utility-marquee-item {
+.utility-marquee {
+  overflow: hidden;
+  width: 100%;
+  min-height: 37px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1.4rem;
-  min-width: max(100vw, max-content);
-  box-sizing: border-box;
-  padding: 8px 2.8rem;
-  white-space: nowrap;
-  flex: none;
 }
+.utility-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  padding-block: 8px;
+  white-space: nowrap;
+  animation: utility-slide 14s linear forwards;
+}
+.utility-marquee:hover .utility-marquee-item { animation-play-state: paused; }
 @keyframes utility-slide {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-100%); }
 }
 .site-header { position: sticky; top: 0; z-index: 3; background: #fbfcf9; border-bottom: 1px solid #d2dfd5; box-shadow: 0 5px 18px #102f250c; }
 .nav-row { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
-import { maps, navigation, phone, phoneLabel, whatsapp } from '../clinic';
+import { maps, navigation, phone, phoneLabel, whatsapp, youtube } from '../clinic';
 import { homeNavigation } from '../home-content';
 import { serviceNavigation } from '../services/service-navigation';
 import { Brand, Icon } from './UI';
@@ -15,6 +15,7 @@ export default function Header({ customer }) {
   const useClinicHeader = pathname === '/' || showClinicTagline;
   const useClinicLogo = useClinicHeader || pathname === '/login' || pathname === '/account' || pathname.startsWith('/account/');
   const [openedOn, setOpenedOn] = useState(null);
+  const [marqueeLine, setMarqueeLine] = useState(0);
   const menuButton = useRef(null);
   const servicesMenu = useRef(null);
   const open = openedOn === pathname;
@@ -22,7 +23,7 @@ export default function Header({ customer }) {
   const menu = useClinicHeader ? homeNavigation : navigation;
   const headerSocials = [
     ['LinkedIn', 'linkedin', 'https://www.linkedin.com/search/results/companies/?keywords=City%20Vaidya%20Clinic'],
-    ['YouTube', 'youtube', 'https://www.youtube.com/@cityvaidyaclinic-t9b'],
+    ['YouTube', 'youtube', youtube],
     ['Instagram', 'instagram', 'https://www.instagram.com/drsanjaysingh77/'],
     ['WhatsApp', 'whatsapp', whatsapp()],
   ];
@@ -30,11 +31,14 @@ export default function Header({ customer }) {
   return <>
     {useClinicHeader ? <div className="utility clinic-utility">
       <div className="utility-marquee">
-        <div className="utility-marquee-track">
-          {[0, 1].map(copy => <div className="utility-marquee-item" key={copy}>
-            <span>Authentic effective Ayurvedic Medicines- City Vaidya Clinic.</span>
-            <a href={phoneHref}>To Book an appointment call us on: +91-90448-36602</a>
-          </div>)}
+        <div
+          className="utility-marquee-item"
+          key={marqueeLine}
+          onAnimationEnd={() => setMarqueeLine(current => (current + 1) % 2)}
+        >
+          {marqueeLine === 0
+            ? <span>Authentic effective Ayurvedic Medicines- City Vaidya Clinic.</span>
+            : <a href={phoneHref}>To Book an appointment call us on: +91-90448-36602</a>}
         </div>
       </div>
     </div> : <div className="utility"><div className="shell">

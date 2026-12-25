@@ -1,4 +1,6 @@
-﻿export const homeNavigation = [
+﻿import { youtube } from './clinic';
+
+export const homeNavigation = [
   ['Home', '/'], ['Shop', '/shop'], ['About Us', '/about-us'], ['Our Services', '/services'], ['Gallery', '/gallery'],
 ];
 
@@ -6,7 +8,7 @@ export const homeSocial = [
   ['Facebook', 'https://www.facebook.com/CityVaidya'],
   ['Instagram', 'https://www.instagram.com/drsanjaysingh77/'],
   ['Twitter', 'https://twitter.com/SANJAYSINGH62'],
-  ['YouTube', 'https://www.youtube.com/@cityvaidyaclinic-t9b'],
+  ['YouTube', youtube],
 ];
 
 export const homepageServices = [

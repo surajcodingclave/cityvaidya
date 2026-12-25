@@ -3,6 +3,7 @@
 export const phone = '+919044836602';
 export const phoneLabel = '+91 90448 36602';
 export const email = 'cityvaidyaclinic@hotmail.com';
+export const youtube = 'https://www.youtube.com/@cityvaidyaclinic-t9b';
 export const city = 'Lucknow';
 export const region = 'Uttar Pradesh';
 export const postalCode = '226029';
