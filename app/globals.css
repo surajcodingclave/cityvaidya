@@ -62,10 +62,11 @@ svg { flex: none; vertical-align: middle; }
 .utility-marquee-item {
   display: inline-flex;
   align-items: center;
+  gap: 2.4rem;
   width: max-content;
   padding-block: 8px;
   white-space: nowrap;
-  animation: utility-slide 14s linear forwards;
+  animation: utility-slide 22s linear infinite;
 }
 .utility-marquee:hover .utility-marquee-item { animation-play-state: paused; }
 @keyframes utility-slide {

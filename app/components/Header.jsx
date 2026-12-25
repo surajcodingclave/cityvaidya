@@ -15,7 +15,6 @@ export default function Header({ customer }) {
   const useClinicHeader = pathname === '/' || showClinicTagline;
   const useClinicLogo = useClinicHeader || pathname === '/login' || pathname === '/account' || pathname.startsWith('/account/');
   const [openedOn, setOpenedOn] = useState(null);
-  const [marqueeLine, setMarqueeLine] = useState(0);
   const menuButton = useRef(null);
   const servicesMenu = useRef(null);
   const open = openedOn === pathname;
@@ -31,14 +30,9 @@ export default function Header({ customer }) {
   return <>
     {useClinicHeader ? <div className="utility clinic-utility">
       <div className="utility-marquee">
-        <div
-          className="utility-marquee-item"
-          key={marqueeLine}
-          onAnimationEnd={() => setMarqueeLine(current => (current + 1) % 2)}
-        >
-          {marqueeLine === 0
-            ? <span>Authentic effective Ayurvedic Medicines- City Vaidya Clinic.</span>
-            : <a href={phoneHref}>To Book an appointment call us on: +91-90448-36602</a>}
+        <div className="utility-marquee-item">
+          <span>Authentic effective Ayurvedic Medicines- City Vaidya Clinic.</span>
+          <a href={phoneHref}>To Book an appointment call us on: +91-90448-36602</a>
         </div>
       </div>
     </div> : <div className="utility"><div className="shell">
