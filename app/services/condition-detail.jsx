@@ -1,7 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Appointment from '../components/Appointment';
+import JsonLd from '../components/JsonLd';
 import { Icon, WhatsAppIcon } from '../components/UI';
+import { conditionSlug } from './condition-slug';
+import { breadcrumbJsonLd, faqJsonLd } from '../lib/seo';
 import { conditionComplete } from './condition-complete';
 import { conditionFaqs } from './condition-faqs';
 import { conditionGuides } from './condition-guides';
@@ -117,6 +120,12 @@ export default function ConditionDetail({ name, category, image, overview, sympt
 
   return (
     <div className={styles.page}>
+      <JsonLd data={breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Sanshaman', path: '/services/sanshaman' },
+        { name, path: '/services/' + conditionSlug(name) },
+      ])} />
+      {questions?.length ? <JsonLd data={faqJsonLd(questions)} /> : null}
       <header className={styles.hero}>
         <div className="shell">
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
@@ -132,14 +141,14 @@ export default function ConditionDetail({ name, category, image, overview, sympt
                 ? 'Read the nidan, lakshan and detailed notes, then discuss your symptoms with City Vaidya Clinic.'
                 : isEczema
                   ? 'Understand your flare-ups and discuss a skin care plan with City Vaidya Clinic.'
-                  : 'Discuss your symptoms with City Vaidya Clinic in Kanpur, by phone or by video.'}</p>
+                  : 'Discuss your symptoms with City Vaidya Clinic in Lucknow, by phone or by video.'}</p>
               <div className={styles.actions}>
                 <a className="button" href="#appointment"><Icon name="calendar" /> Book consultation</a>
                 <a className="button button-secondary" href={enquiry} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Ask on WhatsApp</a>
               </div>
             </div>
             <div className={styles.heroImage}>
-              <Image src={image} alt={isEczema ? 'Illustration of a clinician examining an irritated patch of skin' : ''} fill
+              <Image src={image} alt={isEczema ? 'Illustration of a clinician examining an irritated patch of skin' : `${name} illustration`} fill
                 sizes="(max-width: 720px) calc(100vw - 32px), 420px" priority />
             </div>
           </div>

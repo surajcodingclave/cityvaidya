@@ -3,12 +3,13 @@
 export const phone = '+919044836602';
 export const phoneLabel = '+91 90448 36602';
 export const email = 'cityvaidyaclinic@hotmail.com';
-export const address = '9D-1 GT Road, IIT Gate, near Royal Enfield Showroom, Kanpur, Uttar Pradesh 208016';
-const mapQuery = encodeURIComponent('City Vaidya Ayurveda Clinic And Panchkarma Centre, 9D-1 GT Road, IIT Gate, Kalyanpur, Kanpur');
-const mapPlaceId = 'ChIJ7SU02oU5nDkRrrjfnBHH4sM';
-export const maps = `https://www.google.com/maps/search/?api=1&query=${mapQuery}&query_place_id=${mapPlaceId}`;
-export const mapEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s${mapQuery}`;
-export const mapDirections = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}&destination_place_id=${mapPlaceId}`;
+export const city = 'Lucknow';
+export const region = 'Uttar Pradesh';
+export const address = 'Lucknow, Uttar Pradesh, India';
+const mapQuery = encodeURIComponent('Lucknow, Uttar Pradesh');
+export const maps = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+export const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+export const mapDirections = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
 export const consultations = ['Video consultation', 'Audio consultation', 'In-clinic (OPD)'];
 export const navigation = [['Home', '/'], ['About us', '/about-us'], ['Services', '/services'], ['Shop', '/shop'], ['Gallery', '/gallery']];
 

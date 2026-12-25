@@ -6,6 +6,7 @@ import ConditionDetail from '../condition-detail';
 import Image from 'next/image';
 import Appointment from '../../components/Appointment';
 import { getService } from '../../lib/site-content';
+import { pageMeta } from '../../lib/seo';
 
 const services = conditions.map((name, index) => ({
   name,
@@ -25,9 +26,18 @@ export async function generateMetadata({ params }) {
   const service = services.find(item => item.slug === slug);
   if (!service) {
     const custom = await getService(slug).catch(() => null);
-    return custom?.description ? { title: custom.name, description: custom.description } : {};
+    return custom?.description ? pageMeta({
+      title: custom.name,
+      description: custom.description,
+      path: '/services/' + slug,
+    }) : {};
   }
-  return { title: service.name, description: service.details[0] };
+  return pageMeta({
+    title: service.name,
+    description: `${service.details[0]} Read nidan, lakshan and care notes, then consult City Vaidya Clinic in Lucknow.`,
+    path: '/services/' + slug,
+    image: `/services/cards/${slug}.webp`,
+  });
 }
 
 export default async function ServiceDetailPage({ params }) {

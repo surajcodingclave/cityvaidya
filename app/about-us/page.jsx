@@ -2,12 +2,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ClinicGallery from '../components/ClinicGallery';
 import HomeAppointment from '../components/HomeAppointment';
+import JsonLd from '../components/JsonLd';
+import { breadcrumbJsonLd } from '../lib/seo';
 import './about.css';
 
-export const metadata = {
+import { pageMeta } from '../lib/seo';
+
+export const metadata = pageMeta({
   title: 'About Us',
-  description: 'Meet the Ayurvedic doctors at City Vaidya Clinic and read about the clinic’s approach, vision and mission.',
-};
+  description: 'Meet Dr. Sanjay Singh and the Ayurvedic team at City Vaidya Clinic in Lucknow, and read the clinic’s approach, vision and mission.',
+  path: '/about-us',
+});
 
 const experts = [
   { src: '/sanjay.webp', alt: 'Dr. Sanjay Singh', credentials: '(MD KAYA, BAMS)' },
@@ -16,6 +21,7 @@ const experts = [
 
 export default function Page() {
   return <div className="about-page">
+    <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About Us', path: '/about-us' }])} />
     <section className="about-hero" aria-labelledby="about-title">
       <div className="shell about-hero-grid">
         <div>
@@ -23,7 +29,7 @@ export default function Page() {
             <Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">About Us</span>
           </nav>
           <h1 id="about-title">About Us</h1>
-          <p><strong>City Vaidya Clinic</strong> is India’s leading Ayurvedic clinic founded in 2020 with a Modern approach to traditional Ayurvedic medicines that help in restoring the mind, body, and soul. We provide Ayurvedic treatments to patients from all over the world. City Vaidya Clinic is one of the Best Ayurvedic Clinics in India offering a new approach to holistic living.</p>
+          <p><strong>City Vaidya Clinic</strong> is India’s leading Ayurvedic clinic founded in 2020 with a Modern approach to traditional Ayurvedic medicines that help in restoring the mind, body, and soul. We provide Ayurvedic treatments to patients from all over the world. City Vaidya Clinic is one of the Best Ayurvedic Clinics in India offering a new approach to holistic living. Consultations are now offered in Lucknow, with video and phone options also available.</p>
           <div className="actions">
             <a className="button button-accent" href="#clinic-story">Read more</a>
             <a className="button button-outline" href="#appointment">Book an Appointment</a>

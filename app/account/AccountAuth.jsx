@@ -44,7 +44,7 @@ export default function AccountAuth({ mode, notice, next }) {
   return <section className="auth-page">
     <div className="shell auth-shell">
       <aside className="auth-aside">
-        <Image src="/home/logo.webp" alt="" width={92} height={62} />
+        <Image src="/home/logo.webp" alt="City Vaidya Clinic logo" width={92} height={62} />
         <p className="eyebrow">City Vaidya Clinic</p>
         <h2>{login ? 'Welcome back' : 'Join the clinic shop'}</h2>
         <p>{login

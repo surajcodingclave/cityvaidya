@@ -1,6 +1,8 @@
 ﻿import Link from 'next/link';
 
 import Image from 'next/image';
+import JsonLd from './JsonLd';
+import { breadcrumbJsonLd } from '../lib/seo';
 
 const symbols = {
   leaf: <><path d="M20 4c-7 0-14 3-14 10a4 4 0 0 0 4 4c7 0 10-7 10-14Z"/><path d="M4 20l10-10"/></>,
@@ -31,7 +33,7 @@ export function WhatsAppIcon() {
 export function Brand({ useClinicLogo }) {
   return <Link className={useClinicLogo ? 'brand header-brand home-brand' : 'brand header-brand'} href="/" aria-label="City Vaidya Clinic home">
     {useClinicLogo
-      ? <Image src="/home/logo.webp" alt="" width={92} height={62} loading="eager" />
+      ? <Image src="/home/logo.webp" alt="City Vaidya Clinic logo" width={92} height={62} loading="eager" />
       : <span className="brand-mark"><Icon name="leaf" /></span>}
     <span>
       <strong>City Vaidya Clinic</strong>
@@ -41,8 +43,14 @@ export function Brand({ useClinicLogo }) {
   </Link>;
 }
 
-export function PageHero({ title, desc, parent }) {
+export function PageHero({ title, desc, parent, path }) {
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    ...(parent ? [{ name: parent.label, path: parent.href }] : []),
+    ...(path ? [{ name: title, path }] : []),
+  ];
   return <section className="page-hero"><div className="shell">
+    {path ? <JsonLd data={breadcrumbJsonLd(crumbs)} /> : null}
     <nav className="breadcrumbs" aria-label="Breadcrumb">
       <Link href="/">Home</Link><span aria-hidden="true">/</span>
       {parent && <><Link href={parent.href}>{parent.label}</Link><span aria-hidden="true">/</span></>}

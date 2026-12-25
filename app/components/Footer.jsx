@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { email, phone, phoneLabel, whatsapp } from '../clinic';
+import { address, email, phone, phoneLabel, whatsapp } from '../clinic';
 import { homeNavigation } from '../home-content';
 import ClinicMap from './ClinicMap';
 import FooterSocialLinks from './FooterSocialLinks';
@@ -13,10 +13,10 @@ export default function Footer() {
     <div className="shell footer-grid">
       <div className="footer-brand-column">
         <Link className="brand footer-brand" href="/" prefetch={false}>
-          <Image src="/home/logo.webp" alt="" width={64} height={43} />
-          <span><strong>City Vaidya Clinic</strong><small>Ayurvedic clinic in Kanpur</small></span>
+          <Image src="/home/logo.webp" alt="City Vaidya Clinic logo" width={64} height={43} />
+          <span><strong>City Vaidya Clinic</strong><small>Ayurvedic clinic in Lucknow</small></span>
         </Link>
-        <p>Consult Dr. Sanjay Singh by audio call, video call, or at the clinic near IIT Gate.</p>
+        <p>Consult Dr. Sanjay Singh by audio call, video call, or in Lucknow. Call the clinic for the current visit address.</p>
         <FooterSocialLinks />
       </div>
 
@@ -30,6 +30,7 @@ export default function Footer() {
         <address>
           <a href={`tel:${phone}`}><Icon name="phone" /><span>{phoneLabel}</span></a>
           <a href={`mailto:${email}`}><Icon name="mail" /><span>{email}</span></a>
+          <p><Icon name="pin" /><span>{address}</span></p>
         </address>
         <a className="footer-chat" href={chatUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Chat on WhatsApp</a>
       </div>

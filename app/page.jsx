@@ -6,18 +6,30 @@ import HomeAppointment from './components/HomeAppointment';
 import HomeServicesCarousel from './components/HomeServicesCarousel';
 import HomeWelcomePopup from './components/HomeWelcomePopup';
 import { getServices } from './lib/site-content';
+import JsonLd from './components/JsonLd';
+import { defaultDescription, faqJsonLd, homeFaqs, pageMeta } from './lib/seo';
 
 export const revalidate = 60;
+
+export const metadata = {
+  ...pageMeta({
+    title: 'City Vaidya Clinic | Ayurvedic Consultation in Lucknow',
+    description: defaultDescription,
+    path: '/',
+  }),
+  title: { absolute: 'City Vaidya Clinic | Ayurvedic Consultation in Lucknow' },
+};
 
 export default async function Home() {
   const services = await getServices().catch(() => []);
   return <div className="reference-home">
+    <JsonLd data={faqJsonLd(homeFaqs)} />
     <HomeWelcomePopup />
     <section className="home-hero" aria-labelledby="home-title">
       <div className="shell home-hero-layout">
         <div className="home-hero-copy">
           <h1 id="home-title">City Vaidya Clinic</h1>
-          <p>Authentic effective Ayurvedic Medicines- City Vaidya Clinic.</p>
+          <p>Authentic Ayurvedic consultation in Lucknow with Dr. Sanjay Singh, in clinic, by video and by phone.</p>
           <a className="button button-accent" href="#appointment">Book an Appointment</a>
         </div>
         <HomeCarousel />
@@ -52,7 +64,7 @@ export default async function Home() {
         <div className="home-copy">
           <h2>CITY VAIDYA CLINIC</h2>
           <p className="credentials">Once You Choose City Vaidya Clinic, Anything is Possible</p>
-          <p><strong>City Vaidya Clinic</strong> is renowned for the treatment of auto-immune diseases over the years in the India.</p>
+          <p><strong>City Vaidya Clinic</strong> offers Ayurvedic consultations in Lucknow for chronic health concerns, including autoimmune conditions. Call the clinic for the current visit address.</p>
           <ul className="home-checks">
             <li>Our team of professional doctors aims to provide traditional and scientific research-based effective treatment.</li>
             <li>Our strong pillars are Care, Compassion and Commitment towards our patients.</li>
@@ -82,6 +94,22 @@ export default async function Home() {
       </div>
     </section>
     <HomeTestimonials />
+    <section className="section home-faq" aria-labelledby="home-faq-title">
+      <div className="shell">
+        <h2 id="home-faq-title">Questions before you book</h2>
+        {homeFaqs.map(([question, answer]) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+        <p className="home-faq-links">
+          <Link className="text-link" href="/about-us">About the clinic</Link>
+          <Link className="text-link" href="/services/sanshaman">Browse conditions</Link>
+          <Link className="text-link" href="/services/sanshodhan">View Panchakarma therapies</Link>
+        </p>
+      </div>
+    </section>
     <HomeAppointment />
   </div>;
 }

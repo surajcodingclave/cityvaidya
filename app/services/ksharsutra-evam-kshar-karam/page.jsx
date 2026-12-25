@@ -1,11 +1,20 @@
 ﻿import Image from 'next/image';
 import Appointment from '../../components/Appointment';
 import { PageHero } from '../../components/UI';
+import JsonLd from '../../components/JsonLd';
+import { faqJsonLd, pageMeta } from '../../lib/seo';
 
-export const metadata = {
+const ksharFaqs = [
+  ['How many visits will I need?', 'The number depends on the procedure and your healing. Ksharsutra often involves repeated assessments and thread changes. Ask for the expected visit schedule and which charges are included before going ahead.'],
+  ['Can the procedure be planned over a phone call?', 'A call can cover symptoms, records and appointment planning. Choosing a procedure generally requires an in-person examination and sometimes imaging.'],
+  ['What should I bring to my first visit?', 'Bring your medicine list, relevant scan reports, previous operative notes and a short timeline of pain, bleeding, swelling or drainage. Include any changes in bowel control.'],
+];
+
+export const metadata = pageMeta({
   title: 'Ksharsutra evam Kshar Karam',
-  description: 'A patient guide to Ksharsutra for selected anal fistulas and Kshar Karam for selected internal haemorrhoids, including assessment, risks and recovery.',
-};
+  description: 'A patient guide to Ksharsutra for selected anal fistulas and Kshar Karam for selected internal haemorrhoids, including assessment, risks and recovery at City Vaidya Clinic in Lucknow.',
+  path: '/services/ksharsutra-evam-kshar-karam',
+});
 
 const sections = [
   ['Understanding the diagnosis', 'diagnosis'],
@@ -18,7 +27,8 @@ const sections = [
 export default function KsharsutraPage() {
   return (
     <div className="clinic-collection services-page">
-      <PageHero title="Ksharsutra evam Kshar Karam" desc="Understand these Ayurvedic anorectal procedures, how suitability is assessed, and what follow-up may involve." />
+      <JsonLd data={faqJsonLd(ksharFaqs)} />
+      <PageHero title="Ksharsutra evam Kshar Karam" desc="Understand these Ayurvedic anorectal procedures, how suitability is assessed, and what follow-up may involve." path="/services/ksharsutra-evam-kshar-karam" />
       <article className="section shell therapy-article">
         <figure className="ksharsutra-banner">
           <Image src="/services/ksharsutra-evam-kshar-karam.webp" alt="Ksharsutra classical Ayurvedic treatment for fistula-in-ano" width={1024} height={682} sizes="(max-width: 840px) 92vw, 840px" priority />

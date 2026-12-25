@@ -3,19 +3,22 @@ import ServiceLink from '../../components/ServiceLink';
 import { formatTherapyPrice, therapies, therapyDirectoryPath } from './therapies';
 import TherapyImage from './therapy-image';
 
-export const metadata = {
+import { pageMeta } from '../../lib/seo';
+
+export const metadata = pageMeta({
   title: 'Sanshodhan',
-  description: 'Browse Panchakarma and allied Ayurvedic therapies, see prices and find out what to expect.',
-};
+  description: 'Browse Panchakarma and allied Ayurvedic therapies at City Vaidya Clinic in Lucknow, see prices and find out what to expect.',
+  path: '/services/sanshodhan',
+});
 
 export default function SanshodhanPage() {
   return (
     <div className="clinic-collection services-page">
-      <PageHero title="Sanshodhan" desc="Explore Panchakarma procedures and allied Ayurvedic therapies. Select a therapy for details or to book a consultation." />
+      <PageHero title="Sanshodhan" desc="Explore Panchakarma procedures and allied Ayurvedic therapies. Select a therapy for details or to book a consultation." path="/services/sanshodhan" />
       <section className="section shell therapy-list" aria-label="Sanshodhan therapies">
         {therapies.map((therapy) => (
           <ServiceLink key={therapy.slug} className="therapy-card" href={therapyDirectoryPath + '/' + therapy.slug}>
-            <TherapyImage slug={therapy.slug} />
+            <TherapyImage slug={therapy.slug} name={therapy.name} />
             <div className="therapy-card-copy">
               <h2>{therapy.name}</h2>
               <p>{therapy.subtitle}</p>

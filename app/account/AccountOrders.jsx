@@ -94,7 +94,7 @@ export default function AccountOrders({ orders, selectedId }) {
             const photo = productImage(order.slug);
             return <li key={order.id}>
               <button type="button" aria-current={selected?.id === order.id ? 'true' : undefined} onClick={() => choose(order.id)}>
-                {photo && <Image src={`/products/${photo}.jpg`} alt="" width={72} height={72} />}
+                {photo && <Image src={`/products/${photo}.jpg`} alt={order.product} width={72} height={72} />}
                 <span>
                   <strong>{order.product}</strong>
                   <small>{order.id} · Qty {order.quantity}</small>

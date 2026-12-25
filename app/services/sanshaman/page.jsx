@@ -4,7 +4,13 @@ import { categories, conditions } from '../../clinic';
 import { conditionSlug } from '../condition-slug';
 import { getServices } from '../../lib/site-content';
 
-export const metadata = { title: 'Sanshaman', description: 'Browse illustrated information for 58 health conditions, including symptoms, causes and care options.' };
+import { pageMeta } from '../../lib/seo';
+
+export const metadata = pageMeta({
+  title: 'Sanshaman',
+  description: 'Browse 58 health conditions with nidan, lakshan and care notes, then book an Ayurvedic consultation with City Vaidya Clinic in Lucknow.',
+  path: '/services/sanshaman',
+});
 
 const categoryIcons = ['activity', 'drop', 'leaf', 'activity', 'drop', 'leaf', 'drop', 'moon', 'wind', 'activity', 'leaf', 'drop'];
 const serviceImages = conditions.map((name) => `/services/cards/${conditionSlug(name)}.webp`);
@@ -16,7 +22,7 @@ export default async function Page() {
   const overrides = new Map(services.map(service => [service.slug, service.image]));
   return (
     <div className="clinic-collection services-page">
-      <PageHero title="Sanshaman" desc="Explore conditions, understand the signs, and discover your next steps." />
+      <PageHero title="Sanshaman" desc="Explore conditions, understand the signs, and discover your next steps." path="/services/sanshaman" />
       <section className="services-jumpbar shell" aria-label="Browse condition categories">
         {categories.map(([label], index) => <a key={label} href={'#' + conditionSlug(label)}><span aria-hidden="true">{categoryIcons[index]}</span>{label}</a>)}
       </section>

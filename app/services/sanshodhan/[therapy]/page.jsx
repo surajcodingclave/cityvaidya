@@ -4,6 +4,7 @@ import Appointment from '../../../components/Appointment';
 import { formatTherapyPrice, therapies, therapyDirectoryPath } from '../therapies';
 import { therapyGuidance } from '../therapy-guidance';
 import TherapyImage from '../therapy-image';
+import { pageMeta } from '../../../lib/seo';
 
 export const dynamicParams = false;
 
@@ -14,7 +15,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { therapy: slug } = await params;
   const therapy = therapies.find((item) => item.slug === slug);
-  return therapy ? { title: therapy.name, description: therapy.overview } : {};
+  return therapy ? pageMeta({
+    title: therapy.name,
+    description: `${therapy.overview} Ask City Vaidya Clinic in Lucknow whether this therapy is suitable after assessment.`,
+    path: '/services/sanshodhan/' + therapy.slug,
+  }) : {};
 }
 
 export default async function TherapyPage({ params }) {
@@ -24,7 +29,7 @@ export default async function TherapyPage({ params }) {
 
   return (
     <div className="clinic-collection services-page">
-      <PageHero title={therapy.name} desc={therapy.subtitle} parent={{ href: therapyDirectoryPath, label: 'Sanshodhan' }} />
+      <PageHero title={therapy.name} desc={therapy.subtitle} parent={{ href: therapyDirectoryPath, label: 'Sanshodhan' }} path={'/services/sanshodhan/' + therapy.slug} />
       <section className="section shell therapy-detail">
         <div>
           <h2>About the therapy</h2>
@@ -37,7 +42,7 @@ export default async function TherapyPage({ params }) {
           <p>{therapyGuidance[slug]}</p>
         </div>
         <aside className="therapy-card">
-          <TherapyImage slug={slug} />
+          <TherapyImage slug={slug} name={therapy.name} />
           <div className="therapy-card-copy">
             <p>Therapy price</p>
             <strong className="therapy-price">{formatTherapyPrice(therapy.price)}</strong>

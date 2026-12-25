@@ -67,7 +67,7 @@ export default function ServiceDirectory({ images, customServices = [] }) {
                     <li key={slug}>
                       <ServiceLink href={'/services/' + slug} className="illness-card" title={`Read about ${name}`}>
                         <span className="illness-card-photo">
-                          <Image src={image} alt="" fill unoptimized={image.startsWith('/services/cards/')} sizes="(max-width: 539px) 45vw, (max-width: 819px) 30vw, 220px" />
+                          <Image src={image} alt={name} fill unoptimized={image.startsWith('/services/cards/')} sizes="(max-width: 539px) 45vw, (max-width: 819px) 30vw, 220px" />
                         </span>
                         <span className="illness-card-name">{name}<span aria-hidden="true">→</span></span>
                       </ServiceLink>

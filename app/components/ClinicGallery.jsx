@@ -23,7 +23,7 @@ export default function ClinicGallery({ photos: basePhotos = clinicPhotos, extra
       dialog.current.showModal();
     }}>
       {photo.credentials ? <>
-        <Image src={photo.src} alt="" width={320} height={320} sizes="(max-width: 480px) 110px, 170px" />
+        <Image src={photo.src} alt={photo.alt} width={320} height={320} sizes="(max-width: 480px) 110px, 170px" />
         <span className="expert-info"><strong>{photo.alt}</strong> <span>{photo.credentials}</span></span>
       </> : <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 640px) 92vw, (max-width: 950px) 45vw, 380px" />}
       <span className="gallery-zoom"><Icon name="zoom" /></span>

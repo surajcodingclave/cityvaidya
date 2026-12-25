@@ -32,7 +32,7 @@ export default function Header({ customer }) {
       {showClinicTagline && <span>Authentic effective Ayurvedic Medicines- City Vaidya Clinic.</span>}
       <a href={phoneHref}>To Book an appointment call us on: +91-90448-36602</a>
     </div></div> : <div className="utility"><div className="shell">
-      <a href={maps}><Icon name="pin" /> IIT Gate, Kanpur</a><a href={phoneHref}><Icon name="phone" /> {phoneLabel}</a>
+      <a href={maps}><Icon name="pin" /> Lucknow</a><a href={phoneHref}><Icon name="phone" /> {phoneLabel}</a>
     </div></div>}
     <header className="site-header" onKeyDown={(event) => {
       if (event.key === 'Escape' && servicesMenu.current?.open) {

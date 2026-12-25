@@ -5,7 +5,7 @@ export default function ClinicMap() {
   return <div className="footer-map-card">
     <iframe
       className="home-map"
-      title="Map showing City Vaidya Clinic near IIT Gate in Kanpur"
+      title="Map of Lucknow for City Vaidya Clinic consultations"
       src={mapEmbed}
       loading="lazy"
       referrerPolicy="strict-origin-when-cross-origin"

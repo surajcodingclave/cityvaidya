@@ -6,13 +6,34 @@ const contentSecurityPolicy = [
   "form-action 'self' https://wa.me",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "img-src 'self' data: blob: https://res.cloudinary.com",
-  "frame-src https://www.google.com https://maps.google.com",
+  "img-src 'self' data: blob: https://res.cloudinary.com https://www.google-analytics.com https://www.googletagmanager.com",
+  "frame-src https://www.google.com https://maps.google.com https://www.googletagmanager.com",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-  "connect-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com",
 ].join('; ');
+
+const wordpressRedirects = [
+  ['/about', '/about-us'],
+  ['/about-us/', '/about-us'],
+  ['/gallery/', '/gallery'],
+  ['/shop/', '/shop'],
+  ['/privacy-policy/', '/privacy-policy'],
+  ['/refund_returns/', '/refund_returns'],
+  ['/phone-consultation', '/'],
+  ['/phone-consultation/', '/'],
+  ['/product/hair-rejuvenating-kit-for-men-and-women', '/product/hair-rejuvenating-kit-for-men-and-women'],
+  ['/product/hair-rejuvenating-kit-for-men-and-women/', '/product/hair-rejuvenating-kit-for-men-and-women'],
+  ['/product/immunity-booster-kit-protect-your-body-from-infections', '/product/immunity-booster-kit-protect-your-body-from-infections'],
+  ['/product/immunity-booster-kit-protect-your-body-from-infections/', '/product/immunity-booster-kit-protect-your-body-from-infections'],
+  ['/product/insomnia-kit-sleep-management', '/product/insomnia-kit-sleep-management'],
+  ['/product/insomnia-kit-sleep-management/', '/product/insomnia-kit-sleep-management'],
+  ['/product/medohar-kit-obesity-killer', '/product/medohar-kit-obesity-killer'],
+  ['/product/medohar-kit-obesity-killer/', '/product/medohar-kit-obesity-killer'],
+  ['/product/purush-shakti-vandhak-kit-male-potency-booster', '/product/purush-shakti-vandhak-kit-male-potency-booster'],
+  ['/product/purush-shakti-vandhak-kit-male-potency-booster/', '/product/purush-shakti-vandhak-kit-male-potency-booster'],
+];
 
 export default function config(phase) {
   return {
@@ -22,6 +43,11 @@ export default function config(phase) {
     poweredByHeader: false,
     devIndicators: false,
     reactStrictMode: true,
+    async redirects() {
+      return wordpressRedirects
+        .filter(([source, destination]) => source !== destination)
+        .map(([source, destination]) => ({ source, destination, permanent: true }));
+    },
     async headers() {
       return [{
         source: '/:path*',

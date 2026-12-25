@@ -139,7 +139,7 @@ export default function HomeServicesCarousel({ managedServices = [] }) {
             <ServiceLink href={href} className="home-service-card-link" aria-label={`Learn about ${name}`}>
               <div className="home-service-photo">
                 {(index < initialPhotoCount || visiblePhotos.has(name)) &&
-                  <Image src={image} alt="" fill sizes="(max-width: 620px) min(72vw, 270px), (max-width: 900px) 33vw, 290px" />}
+                  <Image src={image} alt={name} fill sizes="(max-width: 620px) min(72vw, 270px), (max-width: 900px) 33vw, 290px" />}
               </div>
               <div className="card-copy"><span className="home-service-category">{category}</span><h3>{name}</h3><span className="home-service-more">View condition</span></div>
             </ServiceLink>

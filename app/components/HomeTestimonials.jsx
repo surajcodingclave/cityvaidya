@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
-const reviewSource = 'https://chikitsak.com/wellness-centers/city-vaidya-ayurveda-clinic-and-panchkarma-centre-kanpur';
-
 const reviews = [
   {
     name: 'Aman Solanki',
@@ -15,15 +13,11 @@ const reviews = [
     name: 'Aviral Singh',
     quote: 'Authentic Ayurveda treatments with noticeable results. Highly recommended',
     initials: 'AS',
-    source: reviewSource,
-    sourceLabel: 'Published review',
   },
   {
     name: 'Supriya Patel',
     quote: "Good Ayurveda clinic. I'm satisfied with the medicine.",
     initials: 'SP',
-    source: reviewSource,
-    sourceLabel: 'Review excerpt',
   },
 ];
 
@@ -75,7 +69,7 @@ export default function HomeTestimonials() {
           <blockquote>{review.quote}</blockquote>
           <figcaption>
             {review.photo
-              ? <Image className="testimonial-avatar" src={review.photo} alt="" width={52} height={52} />
+              ? <Image className="testimonial-avatar" src={review.photo} alt={review.name} width={52} height={52} />
               : <span className="testimonial-avatar" aria-hidden="true">{review.initials}</span>}
             <div>
               <strong>{review.name}</strong>

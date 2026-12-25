@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHero, WhatsAppIcon } from '../../components/UI';
 import { formatPrice, productOrder, products } from '../../clinic';
+import { pageMeta } from '../../lib/seo';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -12,7 +13,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
-  return product ? { title: product.name, description: product.description } : {};
+  return product ? pageMeta({
+    title: product.name,
+    description: `${product.description} Listed by City Vaidya Clinic in Lucknow.`,
+    path: '/product/' + product.slug,
+    image: `/products/${product.image}.jpg`,
+  }) : {};
 }
 
 export default async function Page({ params }) {
@@ -21,7 +27,7 @@ export default async function Page({ params }) {
   if (!product) notFound();
 
   return <>
-    <PageHero title={product.name} parent={{ label: 'Shop', href: '/shop' }} />
+    <PageHero title={product.name} parent={{ label: 'Shop', href: '/shop' }} path={'/product/' + product.slug} />
     <section className="section shell split product-detail">
       <div className="product-image"><Image src={`/products/${product.image}.jpg`} alt={product.name} width={1280} height={1280} sizes="(max-width: 510px) calc(100vw - 32px), 470px" quality={90} priority /></div>
       <div>
