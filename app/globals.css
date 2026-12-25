@@ -51,7 +51,29 @@ svg { flex: none; vertical-align: middle; }
 .utility a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
 .utility a:hover { text-decoration: underline; }
 .utility svg { width: 15px; height: 15px; }
-.clinic-utility .shell { gap: 4px 24px; flex-wrap: wrap; padding-block: 6px; }
+.clinic-utility { overflow: hidden; }
+.utility-marquee { overflow: hidden; width: 100%; }
+.utility-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: utility-slide 36s linear infinite;
+}
+.utility-marquee-track:hover { animation-play-state: paused; }
+.utility-marquee-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  min-width: max(100vw, max-content);
+  box-sizing: border-box;
+  padding: 8px 2.8rem;
+  white-space: nowrap;
+  flex: none;
+}
+@keyframes utility-slide {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
 .site-header { position: sticky; top: 0; z-index: 3; background: #fbfcf9; border-bottom: 1px solid #d2dfd5; box-shadow: 0 5px 18px #102f250c; }
 .nav-row { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; gap: 10px; align-items: center; color: inherit; text-decoration: none; line-height: 1; flex: none; }
@@ -380,7 +402,7 @@ body:has(.product-dialog[open]) { overflow: hidden; }
   .nav-row { min-height: 78px; }
   .desktop-book { display: none; }
   .menu-toggle { display: grid; }
-  .clinic-utility .shell { justify-content: center; text-align: center; }
+  .clinic-utility { text-align: start; }
   .navigation { display: grid; visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none; position: absolute; inset: 100% 0 auto; max-height: min(70dvh, 520px); overflow: auto; padding: 8px 16px 16px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 12px 16px #102f251a; align-items: stretch; gap: 2px; transition: opacity .18s, transform .18s, visibility .18s; }
   .navigation.is-open { visibility: visible; opacity: 1; transform: translateY(0); pointer-events: auto; }
   .navigation > a:not(.button) { display: flex; align-items: center; min-height: 46px; padding-inline: 10px; border-radius: 8px; }

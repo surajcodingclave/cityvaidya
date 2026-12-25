@@ -28,10 +28,16 @@ export default function Header({ customer }) {
   ];
 
   return <>
-    {useClinicHeader ? <div className={showClinicTagline ? 'utility clinic-utility' : 'utility home-utility'}><div className="shell">
-      {showClinicTagline && <span>Authentic effective Ayurvedic Medicines- City Vaidya Clinic.</span>}
-      <a href={phoneHref}>To Book an appointment call us on: +91-90448-36602</a>
-    </div></div> : <div className="utility"><div className="shell">
+    {useClinicHeader ? <div className="utility clinic-utility">
+      <div className="utility-marquee">
+        <div className="utility-marquee-track">
+          {[0, 1].map(copy => <div className="utility-marquee-item" key={copy}>
+            <span>Authentic effective Ayurvedic Medicines- City Vaidya Clinic.</span>
+            <a href={phoneHref}>To Book an appointment call us on: +91-90448-36602</a>
+          </div>)}
+        </div>
+      </div>
+    </div> : <div className="utility"><div className="shell">
       <a href={maps}><Icon name="pin" /> Lucknow</a><a href={phoneHref}><Icon name="phone" /> {phoneLabel}</a>
     </div></div>}
     <header className="site-header" onKeyDown={(event) => {
