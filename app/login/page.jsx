@@ -9,6 +9,7 @@ const notices = {
   login: 'Incorrect mobile number or password.',
   exists: 'This mobile number already has an account. Sign in to continue.',
   admin: 'Incorrect admin username or password.',
+  reset: 'Password updated. Sign in with the new password.',
 };
 
 export default async function LoginPage({ searchParams }) {
@@ -19,5 +20,6 @@ export default async function LoginPage({ searchParams }) {
     next={next}
     role={query.role === 'admin' ? 'admin' : 'customer'}
     notice={notices[query.notice] || ''}
+    noticeKind={query.notice === 'reset' ? 'ok' : 'error'}
   />;
 }

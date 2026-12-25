@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
 import { useFormStatus } from 'react-dom';
-import { addGallery, addService, deleteBooking, logout, removeGallery, updateOrderStatus, updatePrices, updateService, updateServiceImage } from './actions';
+import { addGallery, addService, approvePasswordReset, deleteBooking, logout, removeGallery, updateOrderStatus, updatePrices, updateService, updateServiceImage } from './actions';
 
 const nav = [
   ['overview', 'Overview', 'Clinic summary'],
@@ -12,6 +12,7 @@ const nav = [
   ['charges', 'Charges', 'Consultation fees'],
   ['gallery', 'Gallery', 'Clinic photos'],
   ['services', 'Services', 'Treatments'],
+  ['accounts', 'Accounts', 'Password resets'],
 ];
 
 const servicePanels = [
@@ -69,6 +70,7 @@ export default function AdminDashboard({ data, notice, imageTypes, conditions, l
     return haystack.includes(orderSearch.trim().toLowerCase()) && (orderStatus === 'all' || order.status === orderStatus);
   }), [data.orders, orderSearch, orderStatus]);
   const pendingOrders = (data.orders || []).filter(order => order.status === 'pending').length;
+  const resets = data.resets || [];
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -101,6 +103,7 @@ export default function AdminDashboard({ data, notice, imageTypes, conditions, l
             {id === 'orders' && <em>{pendingOrders}</em>}
             {id === 'gallery' && <em>{data.gallery.length}</em>}
             {id === 'services' && <em>{data.services.length}</em>}
+            {id === 'accounts' && <em>{resets.length}</em>}
           </button>
           {id === 'services' && tab === 'services' && <div className="clinic-admin-side-sub">
             {servicePanels.map(([panel, label]) =>
@@ -135,7 +138,7 @@ export default function AdminDashboard({ data, notice, imageTypes, conditions, l
         <div className="clinic-admin-grid">
           <section className="form-card">
             <h2>Today’s clinic desk</h2>
-            <p>Use the left menu to open bookings, shop orders, charges, gallery photos, or services.</p>
+            <p>Use the left menu to open bookings, shop orders, charges, gallery photos, services, or password-reset requests.</p>
             <div className="clinic-admin-actions">
               <button type="button" className="button" onClick={() => openSection('orders')}>Open orders</button>
               <button type="button" className="button button-secondary" onClick={() => openSection('bookings')}>Open bookings</button>
@@ -281,6 +284,32 @@ export default function AdminDashboard({ data, notice, imageTypes, conditions, l
           </form>
         </section>}
       </div>}
+
+      {tab === 'accounts' && <section className="form-card">
+        <h2>Password reset requests</h2>
+        <p>Pehle call ya WhatsApp par patient ki identity verify karo. Code sirf uske baad generate karo — ye 15 minute mein expire ho jata hai.</p>
+        {resets.length
+          ? <div className="clinic-admin-table">
+            <table>
+              <thead><tr>{['Customer', 'Requested', 'Code', ''].map(label => <th scope="col" key={label || 'actions'}>{label}</th>)}</tr></thead>
+              <tbody>{resets.map(reset => <tr key={reset.id}>
+                <td>{reset.name}<br />{reset.phone}</td>
+                <td>{new Date(reset.requestedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</td>
+                <td>{reset.code
+                  ? <><strong>{reset.code}</strong><br />Expires {new Date(reset.expiresAt).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' })}</>
+                  : 'Not generated yet'}</td>
+                <td>
+                  <form action={approvePasswordReset}>
+                    <SectionField section="accounts" />
+                    <input type="hidden" name="id" value={reset.id} />
+                    <SubmitButton>{reset.code ? 'New code' : 'Generate code'}</SubmitButton>
+                  </form>
+                </td>
+              </tr>)}</tbody>
+            </table>
+          </div>
+          : <p>No password reset requests right now.</p>}
+      </section>}
     </div>
   </section>;
 }

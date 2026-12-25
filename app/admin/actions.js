@@ -10,6 +10,8 @@ import { conditions } from '../clinic';
 import { conditionSlug } from '../services/condition-slug';
 import { adminCookie, isAdmin, setAdminSession, verifyLogin } from '../lib/admin-auth';
 import { database } from '../lib/database';
+import { hashResetCode } from '../lib/customer-auth';
+import { randomInt } from 'node:crypto';
 import { clearLoginFailures, loginBlocked, loginKey, recordLoginFailure } from '../lib/login-limit';
 
 export async function login(form) {
@@ -77,7 +79,7 @@ async function imageUpload(file) {
   return { image: asset.secure_url, imagePublicId: asset.public_id };
 }
 
-const sections = new Set(['overview', 'bookings', 'orders', 'charges', 'gallery', 'services']);
+const sections = new Set(['overview', 'bookings', 'orders', 'charges', 'gallery', 'services', 'accounts']);
 
 function adminUrl(notice, form) {
   const params = new URLSearchParams();
@@ -97,6 +99,7 @@ async function change(form, operation, paths) {
   } catch (error) {
     notice = ['upload', 'invalid', 'exists', 'cloudinarySetup', 'cloudinaryUpload'].includes(error.message) ? error.message : 'database';
   }
+  if (notice === 'saved' && field(form, 'section') === 'accounts') notice = 'resetCode';
   redirect(adminUrl(notice, form));
 }
 
@@ -174,6 +177,24 @@ export async function updateOrderStatus(form) {
     if (!order || order.status !== 'pending') throw new Error('invalid');
     await db.collection('orders').updateOne({ _id: id }, { $set: { status, decidedAt: new Date().toISOString() } });
   }, ['/account']);
+}
+
+export async function approvePasswordReset(form) {
+  return change(form, async db => {
+    const id = field(form, 'id');
+    if (!id || id.length > 80) throw new Error('invalid');
+    const customers = db.collection('customers');
+    const customer = await customers.findOne({ _id: id });
+    if (!customer?.resetRequestedAt) throw new Error('invalid');
+    const code = String(randomInt(100000, 1000000));
+    await customers.updateOne({ _id: customer._id }, {
+      $set: {
+        resetCode: code,
+        resetCodeHash: hashResetCode(customer.phone, code),
+        resetExpires: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+      },
+    });
+  }, ['/admin']);
 }
 
 export async function updateServiceImage(form) {

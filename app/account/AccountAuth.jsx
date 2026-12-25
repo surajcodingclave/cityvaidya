@@ -20,12 +20,14 @@ export default function AccountAuth({ mode, notice, next }) {
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [focused, setFocused] = useState('');
   const [localError, setLocalError] = useState('');
   const phoneReady = /^\d{10}$/.test(phone);
+  const emailReady = login || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   const passwordReady = login ? password.length > 0 : password.length >= 8;
   const nameReady = login || name.trim().length >= 2;
-  const ready = phoneReady && passwordReady && nameReady;
+  const ready = phoneReady && passwordReady && nameReady && emailReady;
   const strength = useMemo(() => {
     if (!password) return 0;
     return [password.length >= 8, /[A-Z]/.test(password), /\d/.test(password), /[^A-Za-z0-9]/.test(password)].filter(Boolean).length;
@@ -37,7 +39,7 @@ export default function AccountAuth({ mode, notice, next }) {
       event.preventDefault();
       setLocalError(login
         ? 'Enter your 10-digit mobile number and password.'
-        : 'Enter your name, 10-digit mobile number, and a password of at least 8 characters.');
+        : 'Enter your name, 10-digit mobile number, email, and a password of at least 8 characters.');
     }
   }
 
@@ -49,7 +51,7 @@ export default function AccountAuth({ mode, notice, next }) {
         <h2>{login ? 'Welcome back' : 'Join the clinic shop'}</h2>
         <p>{login
           ? 'Sign in with your mobile number to place an order and follow clinic acceptance.'
-          : 'Create an account once, then order kits and see when the clinic accepts them.'}</p>
+          : 'Create an account with your mobile number and email. Both will be asked together if you forget your password.'}</p>
         <ul className="auth-points">
           <li className={phoneReady ? 'is-ready' : ''}><Icon name="phone" /><span>Use your 10-digit mobile number</span></li>
           <li className={passwordReady ? 'is-ready' : ''}><Icon name="leaf" /><span>Track every shop order in one place</span></li>
@@ -63,7 +65,9 @@ export default function AccountAuth({ mode, notice, next }) {
           <Link role="tab" aria-selected={!login} className={!login ? 'is-active' : ''} href={'/account/register?next=' + nextQuery}>Create account</Link>
         </div>
         <h1>{login ? 'Customer login' : 'Create account'}</h1>
-        <p>{login ? 'Enter the mobile number and password for your shop account.' : 'Use a mobile number the clinic can reach for order updates.'}</p>
+        <p>{login
+          ? 'Enter the mobile number and password for your shop account.'
+          : 'Register with both your mobile number and email. If you forget your password, we will ask for both — they must match this account.'}</p>
         {(notice || localError) && <p className="auth-alert" role="status">{localError || notice}</p>}
 
         <form className="auth-form" action={login ? loginCustomer : registerCustomer} onSubmit={checkForm}>
@@ -86,9 +90,10 @@ export default function AccountAuth({ mode, notice, next }) {
             </span>
           </label>
 
-          {!login && <label className={focused === 'email' ? 'is-focused' : ''}>Email <span className="optional">(optional)</span>
-            <input name="email" type="email" maxLength={120} autoComplete="email"
-              onFocus={() => setFocused('email')} onBlur={() => setFocused('')} />
+          {!login && <label className={(focused === 'email' ? 'is-focused ' : '') + (email && !emailReady ? 'is-invalid' : '') + (emailReady ? ' is-valid' : '')}>Email
+            <input name="email" type="email" required maxLength={120} autoComplete="email" value={email}
+              onFocus={() => setFocused('email')} onBlur={() => setFocused('')}
+              onChange={event => { setEmail(event.target.value); setLocalError(''); }} />
           </label>}
 
           <label className={(focused === 'password' ? 'is-focused' : '') + (passwordReady ? ' is-valid' : '')}>
@@ -109,6 +114,7 @@ export default function AccountAuth({ mode, notice, next }) {
             <small>{password ? ['Too short', 'Fair', 'Good', 'Strong', 'Strong'][strength] : 'Use at least 8 characters'}</small>
           </div>}
 
+          {login && <Link className="auth-forgot" href={'/account/forgot?next=' + nextQuery}>Forgot password?</Link>}
           <Submit ready={ready}>{login ? 'Sign in' : 'Create account'}</Submit>
         </form>
 

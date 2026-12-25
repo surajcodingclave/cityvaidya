@@ -3,7 +3,7 @@
 import { randomBytes } from 'node:crypto';
 import { redirect } from 'next/navigation';
 import { products } from '../clinic';
-import { checkPassword, clearCustomerSession, currentCustomer, hashPassword, setCustomerSession } from '../lib/customer-auth';
+import { checkPassword, checkResetCode, clearCustomerSession, currentCustomer, hashPassword, setCustomerSession } from '../lib/customer-auth';
 import { safeNext } from '../lib/customer-next';
 import { database } from '../lib/database';
 import { clearLoginFailures, loginBlocked, loginKey, recordLoginFailure } from '../lib/login-limit';
@@ -12,10 +12,18 @@ function field(form, name) {
   return String(form.get(name) || '').trim();
 }
 
+function normalizeEmail(value) {
+  return String(value || '').trim().toLowerCase();
+}
+
+function validEmail(email) {
+  return email.length >= 6 && email.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
 function customerFields(form) {
   const name = field(form, 'name');
   const phone = field(form, 'phone');
-  const email = field(form, 'email');
+  const email = normalizeEmail(form.get('email'));
   const password = field(form, 'password');
   const address = field(form, 'address');
   const city = field(form, 'city');
@@ -24,21 +32,32 @@ function customerFields(form) {
   return { name, phone, email, password, address, city, pincode, notes };
 }
 
-function validContact({ name, phone, email }) {
+function validContact({ name, phone, email }, { emailRequired = false } = {}) {
   return name.length >= 2 && name.length <= 80
     && /^\d{10}$/.test(phone)
-    && (!email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+    && (emailRequired ? validEmail(email) : (!email || validEmail(email)));
+}
+
+function forgotUrl(notice, next, phone, email) {
+  const params = new URLSearchParams({ notice, next });
+  if (phone) params.set('phone', phone);
+  if (email) params.set('email', email);
+  return '/account/forgot?' + params.toString();
+}
+
+function emailsMatch(stored, given) {
+  return Boolean(stored) && normalizeEmail(stored) === normalizeEmail(given);
 }
 
 export async function registerCustomer(form) {
   const next = safeNext(form.get('next'));
   const details = customerFields(form);
-  if (!validContact(details) || details.password.length < 8 || details.password.length > 72) {
+  if (!validContact(details, { emailRequired: true }) || details.password.length < 8 || details.password.length > 72) {
     redirect('/account/register?notice=invalid&next=' + encodeURIComponent(next));
   }
   const db = await database();
   const customers = db.collection('customers');
-  if (await customers.findOne({ phone: details.phone })) {
+  if (await customers.findOne({ phone: details.phone }) || await customers.findOne({ email: details.email })) {
     redirect('/login?notice=exists&next=' + encodeURIComponent(next));
   }
   const id = randomBytes(12).toString('hex');
@@ -75,6 +94,67 @@ export async function loginCustomer(form) {
 export async function logoutCustomer() {
   await clearCustomerSession();
   redirect('/login');
+}
+
+export async function requestPasswordReset(form) {
+  const next = safeNext(form.get('next'));
+  const phone = field(form, 'phone');
+  const email = normalizeEmail(form.get('email'));
+  const key = await loginKey('reset-request');
+  if (loginBlocked(key) || !/^\d{10}$/.test(phone) || !validEmail(email)) {
+    recordLoginFailure(key);
+    redirect(forgotUrl('invalid', next, phone, email));
+  }
+  const customer = await (await database()).collection('customers').findOne({ phone });
+  if (customer && emailsMatch(customer.email, email)) {
+    await (await database()).collection('customers').updateOne({ _id: customer._id }, {
+      $set: {
+        resetRequestedAt: new Date().toISOString(),
+        resetCodeHash: '',
+        resetCode: '',
+        resetExpires: '',
+      },
+    });
+  }
+  recordLoginFailure(key);
+  redirect(forgotUrl('requested', next, phone, email));
+}
+
+export async function completePasswordReset(form) {
+  const next = safeNext(form.get('next'));
+  const phone = field(form, 'phone');
+  const email = normalizeEmail(form.get('email'));
+  const code = field(form, 'code');
+  const password = field(form, 'password');
+  const confirm = field(form, 'confirm');
+  const key = await loginKey('reset-complete');
+  if (loginBlocked(key) || !/^\d{10}$/.test(phone) || !validEmail(email) || !/^\d{6}$/.test(code)
+    || password.length < 8 || password.length > 72 || password !== confirm) {
+    recordLoginFailure(key);
+    redirect(forgotUrl('code', next, phone, email));
+  }
+  const customers = (await database()).collection('customers');
+  const customer = await customers.findOne({ phone });
+  const valid = customer
+    && emailsMatch(customer.email, email)
+    && customer.resetExpires
+    && Date.parse(customer.resetExpires) > Date.now()
+    && checkResetCode(phone, code, customer.resetCodeHash);
+  if (!valid) {
+    recordLoginFailure(key);
+    redirect(forgotUrl('code', next, phone, email));
+  }
+  await customers.updateOne({ _id: customer._id }, {
+    $set: {
+      passwordHash: hashPassword(password),
+      resetRequestedAt: '',
+      resetCodeHash: '',
+      resetCode: '',
+      resetExpires: '',
+    },
+  });
+  clearLoginFailures(key);
+  redirect('/login?notice=reset&next=' + encodeURIComponent(next));
 }
 
 export async function placeOrder(form) {

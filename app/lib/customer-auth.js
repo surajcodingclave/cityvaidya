@@ -17,6 +17,15 @@ export function hashPassword(password) {
   return salt + ':' + hash;
 }
 
+export function hashResetCode(phone, code) {
+  return createHmac('sha256', secret()).update('reset:' + phone + ':' + code).digest('hex');
+}
+
+export function checkResetCode(phone, code, stored) {
+  if (!stored || !/^\d{6}$/.test(code)) return false;
+  return equal(hashResetCode(phone, code), stored);
+}
+
 export function checkPassword(password, stored) {
   const [salt, hash] = String(stored || '').split(':');
   if (!salt || !/^[a-f0-9]+$/.test(hash || '')) return false;
@@ -35,7 +44,7 @@ function signature(id, expires) {
 
 function publicCustomer(customer) {
   if (!customer) return null;
-  const { passwordHash, ...safe } = customer;
+  const { passwordHash, resetCode, resetCodeHash, resetExpires, resetRequestedAt, ...safe } = customer;
   return safe;
 }
 

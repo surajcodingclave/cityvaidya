@@ -13,7 +13,7 @@ function Submit({ children }) {
   return <button className="button auth-submit" type="submit" disabled={pending}>{pending ? 'Please wait…' : children}</button>;
 }
 
-export default function LoginPortal({ next, role, notice }) {
+export default function LoginPortal({ next, role, notice, noticeKind = 'error' }) {
   const [tab, setTab] = useState(role);
   const [showPassword, setShowPassword] = useState(false);
   const nextQuery = encodeURIComponent(next);
@@ -42,11 +42,13 @@ export default function LoginPortal({ next, role, notice }) {
         </div>
         <h1>{admin ? 'Admin login' : 'Customer login'}</h1>
         <p>{admin ? 'Enter the clinic admin username and password.' : 'Enter the mobile number and password for your account.'}</p>
-        {notice && <p className="auth-alert" role="status">{notice}</p>}
+        {notice && <p className={noticeKind === 'ok' ? 'auth-alert auth-alert-ok' : 'auth-alert'} role="status">{notice}</p>}
 
         {admin ? <form className="auth-form" action={loginFromPortal}>
           <label>Username
-            <input name="username" required autoComplete="username" defaultValue="admin" />
+            <span className="auth-field">
+              <input name="username" required autoComplete="username" defaultValue="admin" />
+            </span>
           </label>
           <label>Password
             <span className="auth-field auth-field-password">
@@ -69,6 +71,7 @@ export default function LoginPortal({ next, role, notice }) {
               <button type="button" className="auth-toggle" onClick={() => setShowPassword(value => !value)}>{showPassword ? 'Hide' : 'Show'}</button>
             </span>
           </label>
+          <Link className="auth-forgot" href={'/account/forgot?next=' + nextQuery}>Forgot password?</Link>
           <Submit>Sign in</Submit>
         </form>}
 

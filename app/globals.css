@@ -629,18 +629,35 @@ body:has(.product-dialog[open]) { overflow: hidden; }
 .auth-panel h1 { font-size: clamp(1.9rem, 3vw, 2.7rem); margin-bottom: 8px; }
 .auth-panel > p { margin-bottom: 16px; }
 .auth-alert { margin-bottom: 16px; padding: 12px 14px; border-radius: 12px; background: #fde8e6; color: #8a2b22; }
+.auth-alert-ok { background: #e7f3ea; color: #185c38; }
 .auth-form { display: grid; gap: 14px; }
 .auth-form label { display: grid; gap: 6px; color: var(--ink); font-size: .92rem; font-weight: 650; }
-.auth-form input { margin-top: 0; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
-.auth-form label.is-focused input, .auth-form label.is-focused .auth-field { border-color: var(--green); box-shadow: 0 0 0 4px #194a3918; }
-.auth-form label.is-valid .auth-field, .auth-form label.is-valid input { border-color: #3d7a5c; }
-.auth-form label.is-invalid .auth-field { border-color: #c45b4d; }
+.auth-form > label > input { margin-top: 0; min-height: 50px; padding: 0 12px; border: 1px solid #a5b7ab; border-radius: 12px; background: white; }
+.auth-form > label > input:hover, .auth-field:hover { border-color: #7d9888; }
+.auth-form > label > input:focus,
+.auth-form > label > input:focus-visible,
+.auth-field:focus-within {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #194a3924;
+}
+.auth-form label.is-focused > input, .auth-form label.is-focused .auth-field { border-color: var(--green); box-shadow: 0 0 0 3px #194a3924; }
+.auth-form label.is-valid .auth-field, .auth-form label.is-valid > input { border-color: #3d7a5c; }
+.auth-form label.is-invalid .auth-field, .auth-form label.is-invalid > input { border-color: #c45b4d; }
 .auth-field { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; min-height: 50px; padding: 0 10px 0 12px; border: 1px solid #a5b7ab; border-radius: 12px; background: white; }
 .auth-field-password { grid-template-columns: 1fr auto; }
 .auth-field input { min-height: 46px; padding: 8px 0; border: 0; box-shadow: none; background: transparent; }
+.auth-field :is(input, button):focus,
+.auth-field :is(input, button):focus-visible {
+  outline: none;
+  box-shadow: none;
+  border: 0;
+}
 .auth-field em { color: var(--muted); font-style: normal; font-size: .8rem; font-weight: 700; }
 .auth-toggle { min-height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--mint); color: var(--green); font-weight: 700; }
 .auth-toggle:hover { background: #d7ead8; }
+.auth-forgot { justify-self: end; margin-top: -6px; font-size: .9rem; font-weight: 700; color: var(--green); text-decoration: none; }
+.auth-forgot:hover { text-decoration: underline; text-underline-offset: 3px; }
 .auth-strength { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; align-items: center; }
 .auth-strength span { height: 6px; border-radius: 999px; background: #e4ece6; }
 .auth-strength span.is-on { background: var(--green); }

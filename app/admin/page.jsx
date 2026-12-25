@@ -12,6 +12,7 @@ export const metadata = { title: 'Clinic Admin', robots: { index: false, follow:
 const notices = {
   login: 'Incorrect username or password.',
   saved: 'Changes saved.',
+  resetCode: 'Share this 6-digit code with the customer only after you verify their identity on a call or WhatsApp.',
   upload: 'Upload a JPEG, PNG, WebP, or AVIF image up to 4 MB.',
   invalid: 'Check the fields and try again.',
   exists: 'A service with that name already exists.',
@@ -21,7 +22,7 @@ const notices = {
 };
 
 const imageTypes = 'image/jpeg,image/png,image/webp,image/avif';
-const sections = new Set(['overview', 'bookings', 'orders', 'charges', 'gallery', 'services']);
+const sections = new Set(['overview', 'bookings', 'orders', 'charges', 'gallery', 'services', 'accounts']);
 
 function plain(value) {
   return JSON.parse(JSON.stringify(value));
@@ -34,13 +35,23 @@ export default async function AdminPage({ searchParams }) {
 
   const db = await database();
   const localStore = await databaseMode() === 'local';
-  const [prices, bookings, gallery, services, orders] = await Promise.all([
+  const [prices, bookings, gallery, services, orders, customers] = await Promise.all([
     getPrices(db),
     db.collection('bookings').find().sort({ createdAt: -1 }).limit(200).toArray(),
     db.collection('gallery').find().sort({ _id: -1 }).limit(60).toArray(),
     db.collection('services').find({ description: { $exists: true } }).sort({ name: 1 }).limit(200).toArray(),
     db.collection('orders').find().sort({ createdAt: -1 }).limit(200).toArray(),
+    db.collection('customers').find().sort({ resetRequestedAt: -1 }).limit(200).toArray(),
   ]);
+  const now = Date.now();
+  const resets = customers.filter(customer => customer.resetRequestedAt).map(customer => ({
+    id: String(customer._id),
+    name: customer.name,
+    phone: customer.phone,
+    requestedAt: customer.resetRequestedAt,
+    code: customer.resetExpires && Date.parse(customer.resetExpires) > now ? customer.resetCode || '' : '',
+    expiresAt: customer.resetExpires && Date.parse(customer.resetExpires) > now ? customer.resetExpires : '',
+  }));
 
   return <AdminDashboard
     notice={notice}
@@ -52,6 +63,7 @@ export default async function AdminPage({ searchParams }) {
       prices: { ...defaultPrices, ...prices },
       bookings: bookings.filter(isPaidBooking),
       orders,
+      resets,
       gallery: gallery.map(photo => ({ id: String(photo._id), image: photo.image, alt: photo.alt })),
       services: services.map(service => ({ slug: String(service._id), name: service.name, description: service.description, image: service.image })),
     })}
