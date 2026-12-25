@@ -55,7 +55,6 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
 
   // Payment & Booking state
   const [step, setStep] = useState(1); // 1: Details & Slot, 2: Payment, 3: Confirmation
-  const [paymentMethod, setPaymentMethod] = useState('UPI');
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [paymentResult, setPaymentResult] = useState(null);
   const [confirmedBooking, setConfirmedBooking] = useState(null);
@@ -155,7 +154,35 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
     setStep(2);
   }
 
-  // Handle Step 2 -> Process payment and confirm booking
+  function loadRazorpay() {
+    if (window.Razorpay) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      script.onload = resolve;
+      script.onerror = () => reject(new Error('Razorpay checkout could not load. Check your connection and try again.'));
+      document.body.appendChild(script);
+    });
+  }
+
+  async function confirmRazorpayPayment(payment) {
+    const response = await fetch('/api/payment/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payment),
+    });
+    const result = await response.json();
+    if (result.login) {
+      window.location.assign('/login?next=' + encodeURIComponent(window.location.pathname + '?book=1'));
+      return;
+    }
+    if (!response.ok || !result.success) throw new Error(result.message || 'Payment could not be confirmed.');
+    setPaymentResult(result);
+    setConfirmedBooking(result.booking);
+    setStep(3);
+  }
+
+  // Handle Step 2 -> Razorpay checkout, then book only after payment succeeds
   async function handleCompletePayment() {
     setIsProcessingPayment(true);
     setErrorMessage('');
@@ -174,7 +201,6 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
           timeSlot: selectedSlot,
           concern: healthConcern.trim(),
           message: patientMessage.trim(),
-          paymentMethod,
         }),
       });
       const result = await response.json();
@@ -188,10 +214,43 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
         window.location.assign('/login?next=' + encodeURIComponent(window.location.pathname + '?book=1'));
         return;
       }
-      if (!response.ok || !result.success) throw new Error(result.message || 'Checkout could not be completed.');
-      setPaymentResult(result);
-      setConfirmedBooking(result.booking);
-      setStep(3);
+      if (!response.ok) throw new Error(result.message || 'Checkout could not be completed.');
+      if (result.success && result.booking) {
+        setPaymentResult(result);
+        setConfirmedBooking(result.booking);
+        setStep(3);
+        return;
+      }
+      if (!result.orderId || !result.keyId) throw new Error(result.message || 'Payment could not be started.');
+      await loadRazorpay();
+      await new Promise((resolve, reject) => {
+        const checkout = new window.Razorpay({
+          key: result.keyId,
+          amount: result.amount,
+          currency: result.currency || 'INR',
+          name: 'City Vaidya Clinic',
+          description: selectedPlan.type + ' · ' + bookingDate + ' ' + selectedSlot,
+          order_id: result.orderId,
+          prefill: { name: patientName.trim(), contact: '+91' + patientPhone.trim() },
+          notes: { bookingId: result.bookingId },
+          theme: { color: '#194a39' },
+          handler: async (payment) => {
+            try {
+              await confirmRazorpayPayment(payment);
+              resolve();
+            } catch (error) {
+              reject(error);
+            }
+          },
+          modal: {
+            ondismiss: () => reject(new Error('Payment was cancelled. The slot is held for a few minutes if you want to try again.')),
+          },
+        });
+        checkout.on('payment.failed', (response) => {
+          reject(new Error(response.error?.description || 'Payment failed. The slot is not booked.'));
+        });
+        checkout.open();
+      });
     } catch (error) {
       setErrorMessage(error.message || 'Checkout could not be completed.');
     } finally {
@@ -215,7 +274,7 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
         <div className="modal-header">
           <div>
             <span className="modal-badge">
-              <Icon name="calendar" /> Appointment booking · Test mode
+              <Icon name="calendar" /> Appointment booking
             </span>
             <h2 id="modal-booking-title">Book Doctor Consultation</h2>
           </div>
@@ -435,11 +494,11 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
               <div className="gateway-logo">
                 <span className="gateway-shield">✓</span>
                 <div>
-                  <h4>Test checkout</h4>
-                  <small>Simulated checkout. No money is collected.</small>
+                  <h4>Razorpay checkout</h4>
+                  <small>UPI, cards, netbanking and wallets. The slot is booked only after payment succeeds.</small>
                 </div>
               </div>
-              <span className="gateway-test-badge">TEST MODE</span>
+              <span className="gateway-test-badge">RAZORPAY</span>
             </div>
 
             <div className="payment-summary-box">
@@ -466,55 +525,6 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
               </div>
             </div>
 
-            {/* Payment Method Selector */}
-            <div className="payment-methods-box">
-              <label className="section-title-label">Select payment method:</label>
-              <div className="methods-options">
-                <label className={`method-chip ${paymentMethod === 'UPI' ? 'active' : ''}`}>
-                  <input
-                    type="radio"
-                    name="paymethod"
-                    value="UPI"
-                    checked={paymentMethod === 'UPI'}
-                    onChange={() => setPaymentMethod('UPI')}
-                  />
-                  <span>Sample UPI checkout</span>
-                </label>
-
-                <label className={`method-chip ${paymentMethod === 'QR' ? 'active' : ''}`}>
-                  <input
-                    type="radio"
-                    name="paymethod"
-                    value="QR"
-                    checked={paymentMethod === 'QR'}
-                    onChange={() => setPaymentMethod('QR')}
-                  />
-                  <span>Sample QR checkout</span>
-                </label>
-
-                <label className={`method-chip ${paymentMethod === 'Card' ? 'active' : ''}`}>
-                  <input
-                    type="radio"
-                    name="paymethod"
-                    value="Card"
-                    checked={paymentMethod === 'Card'}
-                    onChange={() => setPaymentMethod('Card')}
-                  />
-                  <span>Sample card checkout</span>
-                </label>
-              </div>
-            </div>
-
-            {paymentMethod === 'QR' && (
-              <div className="mock-qr-display">
-                <div className="mock-qr-code">
-                  <div className="qr-fake-square" />
-                  <p>Demo payment preview</p>
-                </div>
-                <small>This preview does not accept payments.</small>
-              </div>
-            )}
-
             <div className="modal-payment-actions">
               <button
                 type="button"
@@ -531,14 +541,14 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
                 onClick={handleCompletePayment}
               >
                 {isProcessingPayment ? (
-                  <span>Simulating payment ₹{selectedPlan.price}...</span>
+                  <span>Opening Razorpay...</span>
                 ) : (
-                  <span>Simulate ₹{selectedPlan.price} payment</span>
+                  <span>Pay ₹{selectedPlan.price} with Razorpay</span>
                 )}
               </button>
             </div>
             <p className="payment-security-note">
-              This is a test reservation. After confirmation, WhatsApp opens with your booking details ready to send.
+              Razorpay collects the fee. If you close checkout without paying, the slot is not booked.
             </p>
           </div>
         )}
@@ -560,7 +570,7 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
                   <small>BOOKING ID</small>
                   <strong>{confirmedBooking.id}</strong>
                 </div>
-                <span className="receipt-status-badge">{paymentResult?.status === 'TEST_PAID' ? 'PAYMENT DONE' : 'REQUEST RECEIVED'}</span>
+                <span className="receipt-status-badge">PAYMENT DONE</span>
               </div>
               <div className="receipt-body">
                 <div className="receipt-item">
@@ -580,7 +590,7 @@ export default function AppointmentBookingModal({ isOpen, onClose, defaultConcer
                   <strong className="text-green">{confirmedBooking.date} at {confirmedBooking.timeSlot}</strong>
                 </div>
                 <div className="receipt-item">
-                  <span>Test total:</span>
+                  <span>Amount paid:</span>
                   <strong>₹{confirmedBooking.price}</strong>
                 </div>
                 <div className="receipt-item">

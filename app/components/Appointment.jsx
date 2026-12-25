@@ -50,10 +50,10 @@ export default function Appointment({ concern = '' }) {
 
           <div className="form-card appointment-launch-card">
             <div className="launch-card-header">
-              <span className="launch-tag">Appointment booking · Test mode</span>
+              <span className="launch-tag">Appointment booking</span>
               <h3>Schedule Your Appointment</h3>
               <p>
-                Select your preferred date & time slot. Our system ensures strict <strong>1-on-1 slot reservation</strong> with a simulated checkout.
+                Select your preferred date & time slot. Pay with Razorpay. The slot is booked only after payment succeeds.
               </p>
             </div>
 
@@ -87,11 +87,11 @@ export default function Appointment({ concern = '' }) {
               onClick={() => setModalOpen(true)}
             >
               <Icon name="calendar" />
-              <span>Book a test appointment</span>
+              <span>Book an appointment</span>
             </button>
 
             <small className="launch-card-hint">
-              Secure dummy payment gateway simulation with instant slot confirmation.
+              Secure Razorpay checkout. The slot is confirmed only after payment is complete.
             </small>
           </div>
         </div>

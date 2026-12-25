@@ -6,12 +6,12 @@ const contentSecurityPolicy = [
   "form-action 'self' https://wa.me",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "img-src 'self' data: blob: https://res.cloudinary.com https://www.google-analytics.com https://www.googletagmanager.com",
-  "frame-src https://www.google.com https://maps.google.com https://www.googletagmanager.com",
+  "img-src 'self' data: blob: https://res.cloudinary.com https://www.google-analytics.com https://www.googletagmanager.com https://razorpay.com https://cdn.razorpay.com",
+  "frame-src https://www.google.com https://maps.google.com https://www.googletagmanager.com https://api.razorpay.com https://checkout.razorpay.com",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
-  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://checkout.razorpay.com https://cdn.razorpay.com",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com",
 ].join('; ');
 
 const wordpressRedirects = [

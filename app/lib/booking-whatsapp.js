@@ -2,14 +2,14 @@ import { whatsapp } from '../clinic';
 
 export function bookingWhatsApp(booking) {
   return whatsapp([
-    'City Vaidya Clinic — test booking, no money collected',
+    'City Vaidya Clinic — paid booking',
     'Reference: ' + booking.id,
     'Patient: ' + booking.name,
     'Mobile: ' + booking.phone,
     'Consultation: ' + booking.consultationType,
     'Date: ' + booking.date,
     'Slot (IST): ' + booking.timeSlot,
-    'Test total: INR ' + booking.price,
+    'Amount paid: INR ' + booking.price,
   ].join('\n'));
 }
 

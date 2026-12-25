@@ -5,6 +5,7 @@ import { database } from '../lib/database';
 import AccountBookings from './AccountBookings';
 import AccountOrders from './AccountOrders';
 import { logoutCustomer } from './actions';
+import { isPaidBooking } from '../lib/booking-slot';
 
 export const metadata = { title: 'My account', robots: { index: false, follow: false } };
 
@@ -25,9 +26,9 @@ export default async function AccountPage({ searchParams }) {
     db.collection('orders').find({ customerId: customer._id }).sort({ createdAt: -1 }).limit(50).toArray(),
     db.collection('bookings').find().sort({ createdAt: -1 }).limit(200).toArray(),
   ]);
-  const bookings = allBookings.filter(booking => booking.customerId === customer._id
+  const bookings = allBookings.filter(booking => isPaidBooking(booking) && (booking.customerId === customer._id
     || booking.accountPhone === customer.phone
-    || (!booking.customerId && booking.phone === customer.phone));
+    || (!booking.customerId && booking.phone === customer.phone)));
   const notice = notices[query.notice] || '';
 
   return <section className="account-dash">

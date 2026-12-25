@@ -4,6 +4,7 @@ import { defaultPrices, getPrices } from '../lib/site-content';
 import { conditions } from '../clinic';
 import { conditionSlug } from '../services/condition-slug';
 import AdminDashboard from './AdminDashboard';
+import { isPaidBooking } from '../lib/booking-slot';
 import AdminLogin from './AdminLogin';
 
 export const metadata = { title: 'Clinic Admin', robots: { index: false, follow: false } };
@@ -49,7 +50,7 @@ export default async function AdminPage({ searchParams }) {
     conditions={conditions.map(name => ({ name, slug: conditionSlug(name) }))}
     data={plain({
       prices: { ...defaultPrices, ...prices },
-      bookings,
+      bookings: bookings.filter(isPaidBooking),
       orders,
       gallery: gallery.map(photo => ({ id: String(photo._id), image: photo.image, alt: photo.alt })),
       services: services.map(service => ({ slug: String(service._id), name: service.name, description: service.description, image: service.image })),

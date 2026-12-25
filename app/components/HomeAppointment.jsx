@@ -65,7 +65,7 @@ export default function HomeAppointment({ showError, source = 'home#2aab288', se
 
           <div className="form-card appointment-launch-card">
             <div className="launch-card-header">
-              <span className="launch-tag">Appointment booking · Test mode</span>
+              <span className="launch-tag">Appointment booking</span>
               <h3>Consult Dr. Sanjay Singh</h3>
               <p>
                 Sign in, choose a slot, and pay for <strong>Audio Calling (₹{prices.audio})</strong>, <strong>Video Calling (₹{prices.video})</strong>, or <strong>In-Clinic OPD (₹{prices.opd})</strong>. The slot is booked only after payment.
