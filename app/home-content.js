@@ -6,7 +6,7 @@ export const homeSocial = [
   ['Facebook', 'https://www.facebook.com/CityVaidya'],
   ['Instagram', 'https://www.instagram.com/drsanjaysingh77/'],
   ['Twitter', 'https://twitter.com/SANJAYSINGH62'],
-  ['YouTube', 'https://www.youtube.com/@user-oh3tk1bm7y'],
+  ['YouTube', 'https://www.youtube.com/@cityvaidyaclinic-t9b'],
 ];
 
 export const homepageServices = [

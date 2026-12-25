@@ -22,7 +22,7 @@ export default function Header({ customer }) {
   const menu = useClinicHeader ? homeNavigation : navigation;
   const headerSocials = [
     ['LinkedIn', 'linkedin', 'https://www.linkedin.com/search/results/companies/?keywords=City%20Vaidya%20Clinic'],
-    ['YouTube', 'youtube', 'https://www.youtube.com/@user-oh3tk1bm7y'],
+    ['YouTube', 'youtube', 'https://www.youtube.com/@cityvaidyaclinic-t9b'],
     ['Instagram', 'instagram', 'https://www.instagram.com/drsanjaysingh77/'],
     ['WhatsApp', 'whatsapp', whatsapp()],
   ];

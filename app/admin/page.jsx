@@ -11,6 +11,7 @@ export const metadata = { title: 'Clinic Admin', robots: { index: false, follow:
 
 const notices = {
   login: 'Incorrect username or password.',
+  locked: 'Too many sign-in attempts. Wait 15 minutes and try again.',
   saved: 'Changes saved.',
   resetCode: 'Share this 6-digit code with the customer only after you verify their identity on a call or WhatsApp.',
   upload: 'Upload a JPEG, PNG, WebP, or AVIF image up to 4 MB.',
@@ -33,7 +34,17 @@ export default async function AdminPage({ searchParams }) {
   const notice = Object.hasOwn(notices, query.notice) ? notices[query.notice] : '';
   if (!await isAdmin()) return <AdminLogin notice={notice} />;
 
-  const db = await database();
+  let db;
+  try {
+    db = await database();
+  } catch {
+    return <section className="section shell clinic-admin">
+      <div className="form-card">
+        <h1>MongoDB not connected</h1>
+        <p>The MongoDB URL is set, but the live server could not reach the cluster. In Atlas open Network Access, allow access from anywhere (0.0.0.0/0), confirm the database user password, then redeploy on Vercel.</p>
+      </div>
+    </section>;
+  }
   const localStore = await databaseMode() === 'local';
   const [prices, bookings, gallery, services, orders, customers] = await Promise.all([
     getPrices(db),

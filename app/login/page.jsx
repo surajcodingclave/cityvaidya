@@ -9,6 +9,7 @@ const notices = {
   login: 'Incorrect mobile number or password.',
   exists: 'This mobile number already has an account. Sign in to continue.',
   admin: 'Incorrect admin username or password.',
+  locked: 'Too many sign-in attempts. Wait 15 minutes and try again.',
   reset: 'Password updated. Sign in with the new password.',
 };
 

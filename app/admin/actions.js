@@ -16,7 +16,8 @@ import { clearLoginFailures, loginBlocked, loginKey, recordLoginFailure } from '
 
 export async function login(form) {
   const key = await loginKey('admin');
-  if (loginBlocked(key) || !verifyLogin(form.get('username'), form.get('password'))) {
+  if (loginBlocked(key)) redirect('/admin?notice=locked');
+  if (!verifyLogin(form.get('username'), form.get('password'))) {
     recordLoginFailure(key);
     redirect('/admin?notice=login');
   }
@@ -27,7 +28,8 @@ export async function login(form) {
 
 export async function loginFromPortal(form) {
   const key = await loginKey('admin');
-  if (loginBlocked(key) || !verifyLogin(form.get('username'), form.get('password'))) {
+  if (loginBlocked(key)) redirect('/login?role=admin&notice=locked');
+  if (!verifyLogin(form.get('username'), form.get('password'))) {
     recordLoginFailure(key);
     redirect('/login?role=admin&notice=admin');
   }
