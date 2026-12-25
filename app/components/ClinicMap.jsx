@@ -5,7 +5,7 @@ export default function ClinicMap() {
   return <div className="footer-map-card">
     <iframe
       className="home-map"
-      title="Map of Lucknow for City Vaidya Clinic consultations"
+      title="Map of City Vaidya Clinic at Vrindavan Yojna, Lucknow"
       src={mapEmbed}
       loading="lazy"
       referrerPolicy="strict-origin-when-cross-origin"

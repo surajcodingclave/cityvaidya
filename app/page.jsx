@@ -64,7 +64,7 @@ export default async function Home() {
         <div className="home-copy">
           <h2>CITY VAIDYA CLINIC</h2>
           <p className="credentials">Once You Choose City Vaidya Clinic, Anything is Possible</p>
-          <p><strong>City Vaidya Clinic</strong> offers Ayurvedic consultations in Lucknow for chronic health concerns, including autoimmune conditions. Call the clinic for the current visit address.</p>
+          <p><strong>City Vaidya Clinic</strong> offers Ayurvedic consultations at House No. 252, Sector 9C, Vrindavan Yojna, Lucknow 226029, including care for chronic health concerns and autoimmune conditions.</p>
           <ul className="home-checks">
             <li>Our team of professional doctors aims to provide traditional and scientific research-based effective treatment.</li>
             <li>Our strong pillars are Care, Compassion and Commitment towards our patients.</li>

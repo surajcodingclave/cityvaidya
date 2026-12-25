@@ -22,7 +22,7 @@ export default function Appointment({ concern = '' }) {
             </p>
             <h2 id="appointment-title">Book a Consultation</h2>
             <p>
-              Speak with our team by audio call, video consultation, or visit City Vaidya Clinic in Lucknow. Call for the current visit address.
+              Speak with our team by audio call, video consultation, or visit City Vaidya Clinic at House No. 252, Sector 9C, Vrindavan Yojna, Lucknow 226029.
             </p>
             <a className="appointment-link" href={`tel:${phone}`}>
               <Icon name="phone" /> {phoneLabel}

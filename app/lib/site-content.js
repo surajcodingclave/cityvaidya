@@ -6,7 +6,9 @@ export { defaultPrices };
 export async function getPrices(db) {
   if (!db && !process.env.MONGODB_URI) return defaultPrices;
   const config = await (db || await database()).collection('settings').findOne({ _id: 'prices' });
-  return { ...defaultPrices, ...config?.prices };
+  const stored = config?.prices;
+  const previousFees = stored?.audio === 399 && stored?.video === 599 && stored?.opd === 799;
+  return previousFees ? defaultPrices : { ...defaultPrices, ...stored };
 }
 
 export async function getGallery() {

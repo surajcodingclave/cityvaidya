@@ -32,7 +32,7 @@ export const therapies = [
   ["acupressure","Acupressure","Manual pressure therapy",450,"A hands-on technique that applies pressure to selected points, often for relaxation.","The practitioner adjusts pressure based on comfort and avoids injured or painful areas as appropriate. Tell the therapist if you bruise easily, take blood thinners or experience numbness."],
   ["karnapoorna","Karnapoorna","Ear oil therapy",400,"A traditional procedure in which a selected oil preparation is placed in the ear canal.","The practitioner needs to check for ear pain, discharge, eardrum problems or previous surgery before considering oil. Sudden hearing loss should be evaluated urgently."],
   ["pichu-oil","Pichu Oil","Oil-soaked cotton application",200,"A pad soaked in warm oil is placed on a selected external area such as the scalp or back.","The practitioner selects the oil and checks the skin and temperature. Mention oil allergies, broken skin or reduced sensation in the area."],
-].map(([slug, name, subtitle, price, overview, session]) => ({ slug, name, subtitle, price, overview, session }));
+].map(([slug, name, subtitle, price, overview, session]) => ({ slug, name, subtitle, price: price * 2, overview, session }));
 
 export const formatTherapyPrice = new Intl.NumberFormat('en-IN', {
   style: 'currency',

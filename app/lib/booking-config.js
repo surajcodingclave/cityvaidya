@@ -1,4 +1,4 @@
-export const defaultPrices = { audio: 399, video: 599, opd: 799 };
+export const defaultPrices = { audio: 499, video: 499, opd: 399 };
 
 export const planTypes = {
   audio: 'Calling / Audio Consultation',

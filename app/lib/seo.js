@@ -1,4 +1,4 @@
-import { city, email, phone, region } from '../clinic';
+import { address, city, email, phone, postalCode, region, streetAddress } from '../clinic';
 import { homeSocial } from '../home-content';
 
 export function getSiteUrl() {
@@ -61,8 +61,10 @@ export function clinicJsonLd() {
         email,
         address: {
           '@type': 'PostalAddress',
+          streetAddress,
           addressLocality: city,
           addressRegion: region,
+          postalCode,
           addressCountry: 'IN',
         },
         areaServed: {
@@ -116,7 +118,7 @@ export function faqJsonLd(questions) {
 }
 
 export const homeFaqs = [
-  ['Where does City Vaidya Clinic consult patients?', 'City Vaidya Clinic offers Ayurvedic consultations in Lucknow. Video and phone consultations are also available. Call the clinic for the current Lucknow visit address before an in-clinic appointment.'],
+  ['Where does City Vaidya Clinic consult patients?', `City Vaidya Clinic is at ${address}. Video and phone consultations are also available.`],
   ['How can I book a consultation?', 'Sign in, choose audio, video or in-clinic consultation, complete payment, and wait for the clinic to confirm the slot. You can also call or WhatsApp the clinic.'],
   ['Who will I consult?', 'Consultations are with City Vaidya Clinic and Dr. Sanjay Singh, an Ayurvedic physician. Share your health history, current medicines and reports before the visit.'],
   ['Does the clinic guarantee a cure?', 'No. Ayurvedic care is individual and depends on assessment. The clinic does not promise a cure, and urgent symptoms need appropriate medical care.'],

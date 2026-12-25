@@ -16,7 +16,7 @@ export default function Footer() {
           <Image src="/home/logo.webp" alt="City Vaidya Clinic logo" width={64} height={43} />
           <span><strong>City Vaidya Clinic</strong><small>Ayurvedic clinic in Lucknow</small></span>
         </Link>
-        <p>Consult Dr. Sanjay Singh by audio call, video call, or in Lucknow. Call the clinic for the current visit address.</p>
+        <p>Consult Dr. Sanjay Singh by audio call, video call, or in clinic at House No. 252, Sector 9C, Vrindavan Yojna, Lucknow 226029.</p>
         <FooterSocialLinks />
       </div>
 

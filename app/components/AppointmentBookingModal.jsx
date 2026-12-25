@@ -32,7 +32,7 @@ export const CONSULTATION_PLANS = [
     shortName: 'In-Clinic (OPD)',
     icon: 'pin',
     duration: '30 mins',
-    desc: 'Full Nadi Pariksha (Pulse Diagnosis) at City Vaidya Clinic in Lucknow. Call for the current visit address.',
+    desc: 'Full Nadi Pariksha (Pulse Diagnosis) at City Vaidya Clinic, House No. 252, Sector 9C, Vrindavan Yojna, Lucknow.',
     tag: 'Complete Checkup',
   },
 ];
